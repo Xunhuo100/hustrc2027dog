@@ -1,0 +1,2 @@
+<?xml version="1.0"?>
+<robot name="slalom_post"><link name="post"><inertial><mass value="1"/><inertia ixx=".001" iyy=".001" izz=".001" ixy="0" ixz="0" iyz="0"/></inertial><collision><geometry><cylinder radius="0.05" length="0.1"/></geometry></collision><visual><geometry><cylinder radius="0.05" length="0.1"/></geometry><material name="green"><color rgba="0.22 0.52 0.12 1"/></material></visual></link></robot>

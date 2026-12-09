@@ -1,0 +1,374 @@
+{
+  "rules_pdf_sha256": "d9970ed9bd3a4938265f2232514d49c6b558e62ac526f968089f575290ba4dd1",
+  "rule_version": "2027 V1.0 / 2026-10-08",
+  "layout_is_official": false,
+  "units": "metres, Z up",
+  "obstacle_count": 8,
+  "layout_xyz_yaw": {
+    "rubble_pit": [
+      -5.4,
+      1.4,
+      0,
+      0
+    ],
+    "bridge": [
+      -2.1,
+      1.9,
+      0,
+      90
+    ],
+    "wall": [
+      0.65,
+      1.9,
+      0,
+      90
+    ],
+    "stepping_stones": [
+      4.25,
+      1.9,
+      0,
+      0
+    ],
+    "ditch": [
+      -5.1,
+      -1.5,
+      0,
+      0
+    ],
+    "tires": [
+      -1.85,
+      -1.85,
+      0,
+      0
+    ],
+    "height_frame": [
+      0.55,
+      -1.8,
+      0,
+      0
+    ],
+    "slalom": [
+      4.2,
+      -1.05,
+      0,
+      0
+    ]
+  },
+  "asset_bounds_m": {
+    "rubble_pit": [
+      [
+        -1.0,
+        -1.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.15000000596046448
+      ]
+    ],
+    "bridge": [
+      [
+        -0.20000000298023224,
+        -1.5,
+        -7.450580569168253e-10
+      ],
+      [
+        0.20000000298023224,
+        1.5,
+        0.10000000149011612
+      ]
+    ],
+    "wall": [
+      [
+        -0.4000000059604645,
+        -0.03999999910593033,
+        -5.960464483090178e-09
+      ],
+      [
+        0.4000000059604645,
+        0.03999999910593033,
+        0.3000200092792511
+      ]
+    ],
+    "stepping_stones": [
+      [
+        -1.7500000059604646,
+        -0.4000000059604645,
+        -1.4901161138336505e-09
+      ],
+      [
+        1.7500000059604646,
+        0.4000000059604645,
+        0.20000000298023224
+      ]
+    ],
+    "ditch": [
+      [
+        -1.2999999964237212,
+        -0.8945459723472595,
+        -7.152557379708213e-09
+      ],
+      [
+        1.305999994277954,
+        0.9005459547042847,
+        0.3600499927997589
+      ]
+    ],
+    "tires": [
+      [
+        -1.100000023841858,
+        -0.550000011920929,
+        0.0
+      ],
+      [
+        1.100000023841858,
+        0.550000011920929,
+        0.16500000655651093
+      ]
+    ],
+    "height_frame": [
+      [
+        -0.41999999977648256,
+        -0.4000000059604645,
+        0.0
+      ],
+      [
+        0.41999999977648256,
+        0.4000000059604645,
+        0.3100000023841858
+      ]
+    ],
+    "slalom": [
+      [
+        -1.899999976158142,
+        -1.350000023841858,
+        -7.450580569168253e-10
+      ],
+      [
+        1.7999999523162842,
+        1.4500000476837158,
+        0.10000000149011612
+      ]
+    ]
+  },
+  "world_aabb_m": {
+    "rubble_pit": [
+      -6.4,
+      0.3999999999999999,
+      -4.4,
+      2.4
+    ],
+    "bridge": [
+      -3.6,
+      1.6999999970197677,
+      -0.6000000000000001,
+      2.100000002980232
+    ],
+    "wall": [
+      0.6100000008940697,
+      1.4999999940395354,
+      0.6899999991059304,
+      2.3000000059604644
+    ],
+    "stepping_stones": [
+      2.4999999940395354,
+      1.4999999940395354,
+      6.000000005960464,
+      2.3000000059604644
+    ],
+    "ditch": [
+      -6.399999996423721,
+      -2.3945459723472595,
+      -3.7940000057220455,
+      -0.5994540452957153
+    ],
+    "tires": [
+      -2.950000023841858,
+      -2.400000011920929,
+      -0.7499999761581422,
+      -1.2999999880790711
+    ],
+    "height_frame": [
+      0.1300000002235175,
+      -2.2000000059604643,
+      0.9699999997764825,
+      -1.3999999940395356
+    ],
+    "slalom": [
+      2.300000023841858,
+      -2.4000000238418577,
+      5.999999952316284,
+      0.4000000476837158
+    ]
+  },
+  "pairwise_aabb_clearances": [
+    {
+      "a": "rubble_pit",
+      "b": "bridge",
+      "clearance_m": 0.8000000000000003
+    },
+    {
+      "a": "rubble_pit",
+      "b": "wall",
+      "clearance_m": 5.01000000089407
+    },
+    {
+      "a": "rubble_pit",
+      "b": "stepping_stones",
+      "clearance_m": 6.899999994039536
+    },
+    {
+      "a": "rubble_pit",
+      "b": "ditch",
+      "clearance_m": 0.9994540452957152
+    },
+    {
+      "a": "rubble_pit",
+      "b": "tires",
+      "clearance_m": 2.234390272608493
+    },
+    {
+      "a": "rubble_pit",
+      "b": "height_frame",
+      "clearance_m": 4.874515358532312
+    },
+    {
+      "a": "rubble_pit",
+      "b": "slalom",
+      "clearance_m": 6.700000023841858
+    },
+    {
+      "a": "bridge",
+      "b": "wall",
+      "clearance_m": 1.2100000008940697
+    },
+    {
+      "a": "bridge",
+      "b": "stepping_stones",
+      "clearance_m": 3.0999999940395355
+    },
+    {
+      "a": "bridge",
+      "b": "ditch",
+      "clearance_m": 2.3076232133823686
+    },
+    {
+      "a": "bridge",
+      "b": "tires",
+      "clearance_m": 2.999999985098839
+    },
+    {
+      "a": "bridge",
+      "b": "height_frame",
+      "clearance_m": 3.184791978276449
+    },
+    {
+      "a": "bridge",
+      "b": "slalom",
+      "clearance_m": 3.178049717445672
+    },
+    {
+      "a": "wall",
+      "b": "stepping_stones",
+      "clearance_m": 1.8099999949336052
+    },
+    {
+      "a": "wall",
+      "b": "ditch",
+      "clearance_m": 4.878823969109344
+    },
+    {
+      "a": "wall",
+      "b": "tires",
+      "clearance_m": 3.112812207224556
+    },
+    {
+      "a": "wall",
+      "b": "height_frame",
+      "clearance_m": 2.8999999880790712
+    },
+    {
+      "a": "wall",
+      "b": "slalom",
+      "clearance_m": 1.9498974233616737
+    },
+    {
+      "a": "stepping_stones",
+      "b": "ditch",
+      "clearance_m": 6.634918481811203
+    },
+    {
+      "a": "stepping_stones",
+      "b": "tires",
+      "clearance_m": 4.2898134815104845
+    },
+    {
+      "a": "stepping_stones",
+      "b": "height_frame",
+      "clearance_m": 3.278856494771242
+    },
+    {
+      "a": "stepping_stones",
+      "b": "slalom",
+      "clearance_m": 1.0999999463558197
+    },
+    {
+      "a": "ditch",
+      "b": "tires",
+      "clearance_m": 0.8439999818801875
+    },
+    {
+      "a": "ditch",
+      "b": "height_frame",
+      "clearance_m": 3.924000005945563
+    },
+    {
+      "a": "ditch",
+      "b": "slalom",
+      "clearance_m": 6.094000029563904
+    },
+    {
+      "a": "tires",
+      "b": "height_frame",
+      "clearance_m": 0.8799999763816597
+    },
+    {
+      "a": "tires",
+      "b": "slalom",
+      "clearance_m": 3.0500000000000003
+    },
+    {
+      "a": "height_frame",
+      "b": "slalom",
+      "clearance_m": 1.3300000240653755
+    }
+  ],
+  "boundary_clearances_m": {
+    "rubble_pit": 0.5999999999999996,
+    "bridge": 0.8999999970197679,
+    "wall": 0.6999999940395356,
+    "stepping_stones": 0.6999999940395356,
+    "ditch": 0.6000000035762794,
+    "tires": 0.599999988079071,
+    "height_frame": 0.7999999940395357,
+    "slalom": 0.5999999761581423
+  },
+  "min_obstacle_clearance_m": 0.8000000000000003,
+  "min_boundary_clearance_m": 0.5999999761581423,
+  "isaac_runtime_verified": false,
+  "assumptions": {
+    "fill_height_m": 0.1,
+    "fill_model": "static rigid surface, no movable fragments",
+    "tires": "rigid 48-sector collision per tire, simplified cross-section",
+    "friction": 0.8,
+    "start1_size_m": [
+      0.8,
+      0.8
+    ],
+    "start1_size_source": "training choice; obstacle rules do not dimension Start1",
+    "slalom_terminal_top_offset_m": 0.4,
+    "slalom_top_offset_source": "training choice; diagram does not dimension upper endpoint offset",
+    "steel_cap": "visual surface, no added collision thickness"
+  }
+}

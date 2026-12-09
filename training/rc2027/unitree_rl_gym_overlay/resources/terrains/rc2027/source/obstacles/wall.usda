@@ -1,0 +1,204 @@
+#usda 1.0
+(
+    customLayerData = {
+        string layoutStatus = "training proposal; competition arrangement unpublished"
+        string rules = "2027 legged V1.0, local PDF"
+        string runtimeStatus = "OpenUSD checked; Isaac contact tests pending"
+    }
+    defaultPrim = "World"
+    endTimeCode = 10800
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def Xform "Obstacle"
+    {
+        def "Looks"
+        {
+            def Material "green" (
+                prepend apiSchemas = ["PhysicsMaterialAPI"]
+            )
+            {
+                token outputs:surface.connect = </World/Obstacle/Looks/green/Surface.outputs:surface>
+                float physics:dynamicFriction = 0.8
+                float physics:restitution = 0
+                float physics:staticFriction = 0.8
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.22, 0.52, 0.12)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.8
+                    token outputs:surface
+                }
+            }
+
+            def Material "red" (
+                prepend apiSchemas = ["PhysicsMaterialAPI"]
+            )
+            {
+                token outputs:surface.connect = </World/Obstacle/Looks/red/Surface.outputs:surface>
+                float physics:dynamicFriction = 0.8
+                float physics:restitution = 0
+                float physics:staticFriction = 0.8
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.85, 0.035, 0.025)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.8
+                    token outputs:surface
+                }
+            }
+
+            def Material "yellow" (
+                prepend apiSchemas = ["PhysicsMaterialAPI"]
+            )
+            {
+                token outputs:surface.connect = </World/Obstacle/Looks/yellow/Surface.outputs:surface>
+                float physics:dynamicFriction = 0.8
+                float physics:restitution = 0
+                float physics:staticFriction = 0.8
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.95, 0.82, 0.08)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.8
+                    token outputs:surface
+                }
+            }
+
+            def Material "rubber" (
+                prepend apiSchemas = ["PhysicsMaterialAPI"]
+            )
+            {
+                token outputs:surface.connect = </World/Obstacle/Looks/rubber/Surface.outputs:surface>
+                float physics:dynamicFriction = 0.8
+                float physics:restitution = 0
+                float physics:staticFriction = 0.8
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.025, 0.025, 0.025)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.8
+                    token outputs:surface
+                }
+            }
+
+            def Material "brick" (
+                prepend apiSchemas = ["PhysicsMaterialAPI"]
+            )
+            {
+                token outputs:surface.connect = </World/Obstacle/Looks/brick/Surface.outputs:surface>
+                float physics:dynamicFriction = 0.8
+                float physics:restitution = 0
+                float physics:staticFriction = 0.8
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.48, 0.17, 0.08)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.8
+                    token outputs:surface
+                }
+            }
+
+            def Material "bark" (
+                prepend apiSchemas = ["PhysicsMaterialAPI"]
+            )
+            {
+                token outputs:surface.connect = </World/Obstacle/Looks/bark/Surface.outputs:surface>
+                float physics:dynamicFriction = 0.8
+                float physics:restitution = 0
+                float physics:staticFriction = 0.8
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.19, 0.09, 0.035)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.8
+                    token outputs:surface
+                }
+            }
+
+            def Material "steel" (
+                prepend apiSchemas = ["PhysicsMaterialAPI"]
+            )
+            {
+                token outputs:surface.connect = </World/Obstacle/Looks/steel/Surface.outputs:surface>
+                float physics:dynamicFriction = 0.6
+                float physics:restitution = 0
+                float physics:staticFriction = 0.6
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.55, 0.58, 0.6)
+                    float inputs:metallic = 1
+                    float inputs:roughness = 0.25
+                    token outputs:surface
+                }
+            }
+        }
+
+        def "Visuals"
+        {
+            def Mesh "part_0" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                float3[] extent = [(-0.4, -0.04, 0), (0.4, 0.04, 0.3)]
+                int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+                int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+                rel material:binding = </World/Obstacle/Looks/green>
+                rel material:binding:physics = </World/Obstacle/Looks/green>
+                point3f[] points = [(-0.4, -0.04, 0.3), (-0.4, 0.04, 0.3), (-0.4, -0.04, 0), (-0.4, -0.04, 0), (-0.4, 0.04, 0.3), (-0.4, 0.04, 0), (0.4, -0.04, 0.3), (-0.4, -0.04, 0), (0.4, -0.04, 0), (0.4, -0.04, 0.3), (-0.4, -0.04, 0.3), (-0.4, -0.04, 0), (0.4, 0.04, 0.3), (0.4, -0.04, 0.3), (0.4, 0.04, 0), (0.4, 0.04, 0), (0.4, -0.04, 0.3), (0.4, -0.04, 0), (-0.4, 0.04, 0.3), (0.4, 0.04, 0), (-0.4, 0.04, 0), (-0.4, 0.04, 0.3), (0.4, 0.04, 0.3), (0.4, 0.04, 0), (0.4, -0.04, 0.3), (0.4, 0.04, 0.3), (-0.4, -0.04, 0.3), (-0.4, -0.04, 0.3), (0.4, 0.04, 0.3), (-0.4, 0.04, 0.3), (0.4, 0.04, 0), (-0.4, -0.04, 0), (-0.4, 0.04, 0), (0.4, 0.04, 0), (0.4, -0.04, 0), (-0.4, -0.04, 0)]
+                uniform token subdivisionScheme = "none"
+            }
+        }
+
+        def "Collisions"
+        {
+            def Cube "solid_0" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Obstacle/Looks/green>
+                rel material:binding:physics = </World/Obstacle/Looks/green>
+                bool physics:collisionEnabled = 1
+                uniform token purpose = "guide"
+                custom string rc:surfaceId = "solid_0"
+                double size = 1
+                float3 xformOp:scale = (0.8, 0.08, 0.3)
+                double3 xformOp:translate = (0, 0, 0.15)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Mesh "SteelCap" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.4, -0.04, 0.30002), (0.4, 0.04, 0.30002)]
+            int[] faceVertexCounts = [3, 3]
+            int[] faceVertexIndices = [0, 1, 2, 0, 2, 3]
+            rel material:binding = </World/Obstacle/Looks/steel>
+            rel material:binding:physics = </World/Obstacle/Looks/steel>
+            point3f[] points = [(-0.4, -0.04, 0.30002), (0.4, -0.04, 0.30002), (0.4, 0.04, 0.30002), (-0.4, 0.04, 0.30002)]
+            uniform token subdivisionScheme = "none"
+        }
+    }
+}

@@ -1,0 +1,186 @@
+[
+  {
+    "name": "wall",
+    "source_project": "robot (1).svproj",
+    "source_step": "高墙.STEP",
+    "sha256": "19d731c5e223bcb98bde3fffff729169438c83882a3a61465c89243e887129b5",
+    "size_m": [
+      0.8,
+      0.08,
+      0.3
+    ],
+    "source_solids": 1,
+    "collision_shapes": 1,
+    "transform": {
+      "rotation": "x,-z,y",
+      "scale": 0.001,
+      "translation_after_rotation_m": [
+        -0.4,
+        -0.04,
+        -0.0
+      ]
+    },
+    "static_only": true
+  },
+  {
+    "name": "ditch",
+    "source_project": "robot (2).svproj",
+    "source_step": "沟壑组合.STEP",
+    "sha256": "ee26e17c182847a4eb6202e868cee4bd8ef8275746e3bd6fa3b9a3c3aa350024",
+    "size_m": [
+      2.6,
+      1.7890919189453125,
+      0.36
+    ],
+    "source_solids": 2,
+    "collision_shapes": 4,
+    "transform": {
+      "rotation": "x,-y,-z",
+      "scale": 0.001,
+      "translation_after_rotation_m": [
+        -1.3,
+        0.8945459594726562,
+        0.0
+      ]
+    },
+    "static_only": true
+  },
+  {
+    "name": "tires",
+    "source_project": "robot (3).svproj",
+    "source_step": "轮胎阵.STEP",
+    "sha256": "12aa2976b9431f9325a337831e6177cce9460f1502a037f69ce4eb62864a024c",
+    "size_m": [
+      2.1999014373272656,
+      1.1,
+      0.165
+    ],
+    "source_solids": 8,
+    "collision_shapes": 384,
+    "transform": {
+      "rotation": "x,-z,y",
+      "scale": 0.001,
+      "translation_after_rotation_m": [
+        -1.099999964930117,
+        -0.0,
+        -0.0
+      ]
+    },
+    "static_only": true
+  },
+  {
+    "name": "stepping_stones",
+    "source_project": "robot (4).svproj",
+    "source_step": "梅花桩.STEP",
+    "sha256": "95894c125f5f19b71fd3a9199c38d38cbbd2d8b3dca5cc65ec6af805be31397c",
+    "size_m": [
+      3.5,
+      0.8,
+      0.2
+    ],
+    "source_solids": 8,
+    "collision_shapes": 8,
+    "transform": {
+      "rotation": "x,-z,y",
+      "scale": 0.001,
+      "translation_after_rotation_m": [
+        -0.0,
+        -0.0,
+        0.1
+      ]
+    },
+    "static_only": true
+  },
+  {
+    "name": "slalom",
+    "source_project": "robot (5).svproj",
+    "source_step": "绕桩.STEP",
+    "sha256": "2f1f8c6f365e4e32a9dc2fce624f14f7f13be067e286adb3327d33491770b4fd",
+    "size_m": [
+      2.8,
+      1.9000000000000001,
+      0.1
+    ],
+    "source_solids": 6,
+    "collision_shapes": 6,
+    "transform": {
+      "rotation": "x,-z,y",
+      "scale": 0.001,
+      "translation_after_rotation_m": [
+        1.35,
+        0.9,
+        -0.0
+      ]
+    },
+    "static_only": true
+  },
+  {
+    "name": "height_frame",
+    "source_project": "robot (6).svproj",
+    "source_step": "限高架.STEP",
+    "sha256": "741681e0d0c9edabad5cb9ebf917dab59de7af63ce054720ff3b76af89dbbfd9",
+    "size_m": [
+      0.84,
+      0.8,
+      0.31
+    ],
+    "source_solids": 1,
+    "collision_shapes": 19,
+    "transform": {
+      "rotation": "x,-z,y",
+      "scale": 0.001,
+      "translation_after_rotation_m": [
+        -0.42,
+        -0.4,
+        -0.0
+      ]
+    },
+    "static_only": true
+  },
+  {
+    "name": "rubble_pit",
+    "source_project": "robot (7).svproj",
+    "source_step": "砖木坑.STEP",
+    "sha256": "308f974c2234f390900e9a8514617a27d40681cf9dc4ff67149d19802c157b37",
+    "size_m": [
+      2.0,
+      2.0,
+      0.15
+    ],
+    "source_solids": 1,
+    "collision_shapes": 16,
+    "transform": {
+      "rotation": "x,-z,y",
+      "scale": 0.001,
+      "translation_after_rotation_m": [
+        -0.0,
+        -0.0,
+        0.075
+      ]
+    },
+    "static_only": true
+  },
+  {
+    "name": "bridge",
+    "source_project": "robot.svproj",
+    "source_step": "单木桥.STEP",
+    "sha256": "fda9513c017181595461f98dfac242be0b8772123f77da1b87db32593eafbf37",
+    "size_m": [
+      0.4,
+      3.0,
+      0.1
+    ],
+    "source_solids": 1,
+    "collision_shapes": 1,
+    "transform": {
+      "rotation": "x,-z,y",
+      "scale": 0.001,
+      "translation_after_rotation_m": [
+        -0.0,
+        -0.0,
+        0.05
+      ]
+    },
+    "static_only": true
+  }
+]

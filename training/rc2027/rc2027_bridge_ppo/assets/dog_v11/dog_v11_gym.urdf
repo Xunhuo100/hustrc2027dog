@@ -1,0 +1,729 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="dog_v11_preview_description">
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_base_link_visual_0.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_base_link_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.0198161932863669 5.41361694958867e-05 0.0169758308813669" />
+      <mass value="6.47223206145085" />
+      <inertia ixx="0.0426089485128622" ixy="0.000123056559197636" ixz="-0.00610098451272599" iyy="0.114746964100203" iyz="9.09020221279894e-06" izz="0.140833208173717" />
+    </inertial>
+    <collision>
+      <geometry>
+        <box size="0.491500020027 0.27303570509 0.185500010848" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </collision>
+  </link>
+  <link name="right_3_hip">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_right_3_hip_visual_1.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_right_3_hip_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.0575139117301 -0.000189946923711 5.1968550841e-05" />
+      <mass value="0.68439761495789" />
+      <inertia ixx="0.000467911985746" ixy="6.4470214032e-06" ixz="-6.30662366939e-06" iyy="0.00088581873197" iyz="-0.000147208166669" izz="0.000813805723986" />
+    </inertial>
+    <collision>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_right_3_hip_collision_2.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </collision>
+  </link>
+  <link name="right_3_thigh">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_right_3_thigh_visual_3.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_right_3_thigh_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.0299086498499 0.148296034263 -0.0808180548271" />
+      <mass value="0.9747768850424513" />
+      <inertia ixx="0.0044525922805" ixy="-1.26333655643e-05" ixz="0.00101129822118" iyy="0.00684380021188" iyz="-0.00162686347931" izz="0.00482736005298" />
+    </inertial>
+    <collision>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_right_3_thigh_collision_4.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </collision>
+  </link>
+  <link name="right_3_shank">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_right_3_shank_visual_5.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_right_3_shank_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.0874416987711 -0.124757046342 -0.125167020103" />
+      <mass value="0.8009912557203321" />
+      <inertia ixx="0.00502902526382" ixy="0.00142678145777" ixz="0.00157682708242" iyy="0.0038741522459" iyz="-0.00223283767529" izz="0.00358181681651" />
+    </inertial>
+    <collision>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_right_3_shank_collision_6.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </collision>
+  </link>
+  <link name="right_3_wheel">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_right_3_wheel_visual_7.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_right_3_wheel_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="9.73371853643e-07 0.000153587866324 -0.000119729108508" />
+      <mass value="0.465099449345264" />
+      <inertia ixx="0.000898284309638" ixy="-4.2752541996e-10" ixz="-3.4915517557e-11" iyy="0.00137324515041" iyz="-0.000371080024684" izz="0.00118820522643" />
+    </inertial>
+    <collision>
+      <geometry>
+        <cylinder radius="0.076" length="0.046" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0.9075709492828371 0 0" />
+    </collision>
+  </link>
+  <link name="right_3_crank">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_right_3_crank_visual_8.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_right_3_crank_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.00365577919501 0.0236284900542 -0.0130235303278" />
+      <mass value="0.053549309930717326" />
+      <inertia ixx="1.12348970342e-05" ixy="1.20797289425e-07" ixz="5.25447335996e-07" iyy="1.50104372621e-05" iyz="-3.18020883583e-06" izz="1.14976556371e-05" />
+    </inertial>
+    <collision>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_right_3_crank_collision_9.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </collision>
+  </link>
+  <link name="right_3_rod">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_right_3_rod_visual_10.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_right_3_rod_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.107391789883 0.0539566933118 0.062416609687" />
+      <mass value="0.15455957116314353" />
+      <inertia ixx="0.000460777254529" ixy="0.000367960925683" ixz="0.000470975389423" iyy="0.0010661525885" iyz="-0.000222721057065" izz="0.0009550860331" />
+    </inertial>
+    <collision>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_right_3_rod_collision_11.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </collision>
+  </link>
+  <link name="left_3_hip">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_left_3_hip_visual_12.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_left_3_hip_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.0575139117301 0.000189946923711 5.1968550841e-05" />
+      <mass value="0.68439761495789" />
+      <inertia ixx="0.000467911985746" ixy="6.4470214032e-06" ixz="6.30662366939e-06" iyy="0.00088581873197" iyz="0.000147208166669" izz="0.000813805723986" />
+    </inertial>
+    <collision>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_left_3_hip_collision_13.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </collision>
+  </link>
+  <link name="left_3_thigh">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_left_3_thigh_visual_14.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_left_3_thigh_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.0300079200946 -0.148209416442 -0.0808278285572" />
+      <mass value="0.9747785332407493" />
+      <inertia ixx="0.00445563456112" ixy="1.56797060905e-05" ixz="0.00102683090171" iyy="0.00685154449822" iyz="0.00162347152936" izz="0.00481703815974" />
+    </inertial>
+    <collision>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_left_3_thigh_collision_15.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </collision>
+  </link>
+  <link name="left_3_shank">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_left_3_shank_visual_16.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_left_3_shank_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.0873936905178 0.1089334556 -0.137516067684" />
+      <mass value="0.8009912076056042" />
+      <inertia ixx="0.00502625723224" ixy="-0.00143181471071" ixz="0.00156694403807" iyy="0.00387255188129" iyz="0.00223203395272" izz="0.00358110645122" />
+    </inertial>
+    <collision>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_left_3_shank_collision_17.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </collision>
+  </link>
+  <link name="left_3_wheel">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_left_3_wheel_visual_18.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_left_3_wheel_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="7.07355460557e-07 -0.000153889914696 -0.000119342504994" />
+      <mass value="0.465099449345264" />
+      <inertia ixx="0.000898285099129" ixy="1.95932289653e-10" ixz="-5.54758691984e-10" iyy="0.00137324577975" iyz="0.000371079362118" izz="0.00118820590453" />
+    </inertial>
+    <collision>
+      <geometry>
+        <cylinder radius="0.076" length="0.046" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="-0.9075709492828371 0 0" />
+    </collision>
+  </link>
+  <link name="left_3_crank">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_left_3_crank_visual_19.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_left_3_crank_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.0036551039056 -0.0236293794421 -0.0130223960842" />
+      <mass value="0.053549309930717326" />
+      <inertia ixx="1.12335521196e-05" ixy="-1.20785151573e-07" ixz="5.2511280329e-07" iyy="1.50092541665e-05" iyz="3.17966098956e-06" izz="1.14976635708e-05" />
+    </inertial>
+    <collision>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_left_3_crank_collision_20.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </collision>
+  </link>
+  <link name="left_3_rod">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_left_3_rod_visual_21.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_left_3_rod_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.107391215228 -0.0476530839201 0.0673425756639" />
+      <mass value="0.15455957116314353" />
+      <inertia ixx="0.000460785869863" ixy="-0.000367962704465" ixz="0.000470977195738" iyy="0.00106615005326" iyz="0.000222724923367" izz="0.000955080635592" />
+    </inertial>
+    <collision>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_left_3_rod_collision_22.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </collision>
+  </link>
+  <link name="right_4_hip">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_right_4_hip_visual_23.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_right_4_hip_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.0575139117301 -9.6377092726e-05 0.00017173240842" />
+      <mass value="0.68439761495789" />
+      <inertia ixx="0.000467911985746" ixy="-7.67896315638e-06" ixz="4.72981098181e-06" iyy="0.000887130266225" iyz="-0.000146881165182" izz="0.000812494189731" />
+    </inertial>
+    <collision>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_right_4_hip_collision_24.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </collision>
+  </link>
+  <link name="right_4_thigh">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_right_4_thigh_visual_25.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_right_4_thigh_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.0299026315059 0.148266563584 -0.0808557489615" />
+      <mass value="0.9747768850424513" />
+      <inertia ixx="0.00445513610658" ixy="-1.18195848395e-05" ixz="0.00101264100937" iyy="0.00684707710861" iyz="-0.00162776863007" izz="0.00482738707955" />
+    </inertial>
+    <collision>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_right_4_thigh_collision_26.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </collision>
+  </link>
+  <link name="right_4_shank">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_right_4_shank_visual_27.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_right_4_shank_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.087443303162 -0.124756478229 -0.125166388196" />
+      <mass value="0.8009912557203321" />
+      <inertia ixx="0.00502898461317" ixy="0.00142680374425" ixz="0.00157684996432" iyy="0.00387416825327" iyz="-0.00223281732725" izz="0.00358183716334" />
+    </inertial>
+    <collision>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_right_4_shank_collision_28.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </collision>
+  </link>
+  <link name="right_4_wheel">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_right_4_wheel_visual_29.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_right_4_wheel_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="9.73370127625e-07 0.000153587872198 -0.000119729101642" />
+      <mass value="0.465099449345264" />
+      <inertia ixx="0.000898284637071" ixy="2.36441434649e-11" ixz="-9.17408237854e-11" iyy="0.00137324492144" iyz="-0.000371080213918" izz="0.00118820511706" />
+    </inertial>
+    <collision>
+      <geometry>
+        <cylinder radius="0.076" length="0.046" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0.9075709492828371 0 0" />
+    </collision>
+  </link>
+  <link name="right_4_crank">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_right_4_crank_visual_30.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_right_4_crank_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.00365574107557 0.0236285113861 -0.0130235048121" />
+      <mass value="0.053549309930717326" />
+      <inertia ixx="1.12348881823e-05" ixy="1.20800354578e-07" ixz="5.25463056935e-07" iyy="1.50104369479e-05" iyz="-3.18020503812e-06" izz="1.14976618791e-05" />
+    </inertial>
+    <collision>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_right_4_crank_collision_31.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </collision>
+  </link>
+  <link name="right_4_rod">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_right_4_rod_visual_32.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_right_4_rod_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.107392555618 0.053956023294 0.0624158439524" />
+      <mass value="0.15455957116314353" />
+      <inertia ixx="0.00046076650709" ixy="0.000367959225865" ixz="0.000470973126202" iyy="0.00106615687897" iyz="-0.000222715719892" izz="0.000955092590651" />
+    </inertial>
+    <collision>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_right_4_rod_collision_33.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </collision>
+  </link>
+  <link name="left_4_hip">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_left_4_hip_visual_34.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_left_4_hip_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.0575139117301 9.6377092726e-05 0.00017173240842" />
+      <mass value="0.68439761495789" />
+      <inertia ixx="0.000467911985746" ixy="-7.67896315638e-06" ixz="-4.72981098181e-06" iyy="0.000887130266225" iyz="0.000146881165182" izz="0.000812494189731" />
+    </inertial>
+    <collision>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_left_4_hip_collision_35.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </collision>
+  </link>
+  <link name="left_4_thigh">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_left_4_thigh_visual_36.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_left_4_thigh_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.0300141851834 -0.148238706154 -0.0807903374529" />
+      <mass value="0.9747785332407493" />
+      <inertia ixx="0.00445307661636" ixy="1.64984149104e-05" ixz="0.00102549061411" iyy="0.00684826351838" iyz="0.00162256125632" izz="0.00481702807675" />
+    </inertial>
+    <collision>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_left_4_thigh_collision_37.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </collision>
+  </link>
+  <link name="left_4_shank">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_left_4_shank_visual_38.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_left_4_shank_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.0873936905178 0.1089334556 -0.137516067684" />
+      <mass value="0.8009912076056042" />
+      <inertia ixx="0.00502625723224" ixy="-0.00143181471071" ixz="0.00156694403807" iyy="0.00387255188129" iyz="0.00223203395272" izz="0.00358110645122" />
+    </inertial>
+    <collision>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_left_4_shank_collision_39.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </collision>
+  </link>
+  <link name="left_4_wheel">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_left_4_wheel_visual_40.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_left_4_wheel_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="7.07355460542e-07 -0.000153889914696 -0.000119342504994" />
+      <mass value="0.465099449345264" />
+      <inertia ixx="0.000898285099129" ixy="1.95932289658e-10" ixz="-5.54758691982e-10" iyy="0.00137324577975" iyz="0.000371079362118" izz="0.00118820590453" />
+    </inertial>
+    <collision>
+      <geometry>
+        <cylinder radius="0.076" length="0.046" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="-0.9075709492828371 0 0" />
+    </collision>
+  </link>
+  <link name="left_4_crank">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_left_4_crank_visual_41.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_left_4_crank_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.0036551039056 -0.0236293794421 -0.0130223960842" />
+      <mass value="0.053549309930717326" />
+      <inertia ixx="1.12335521196e-05" ixy="-1.20785151573e-07" ixz="5.2511280329e-07" iyy="1.50092541665e-05" iyz="3.17966098956e-06" izz="1.14976635708e-05" />
+    </inertial>
+    <collision>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_left_4_crank_collision_42.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </collision>
+  </link>
+  <link name="left_4_rod">
+    <visual>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_left_4_rod_visual_43.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <material name="pg25_left_4_rod_visual_material">
+        <color rgba="0.749 0.749 0.749 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.107391215228 -0.0476530839201 0.0673425756639" />
+      <mass value="0.15455957116314353" />
+      <inertia ixx="0.000460785869863" ixy="-0.000367962704465" ixz="0.000470977195738" iyy="0.00106615005326" iyz="0.000222724923367" izz="0.000955080635592" />
+    </inertial>
+    <collision>
+      <geometry>
+        <mesh filename="../../../../../src/wheel_leg_mujoco/models/hustdog_v11/assets/pg25_left_4_rod_collision_44.stl" />
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </collision>
+  </link>
+  <joint name="right_3_hip_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="right_3_hip" />
+    <origin xyz="-0.170600002 -0.0800000029 0.0094811948" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.3264502315156905" upper="0.0" effort="23.7" velocity="30" />
+  </joint>
+  <joint name="right_3_thigh_joint" type="revolute">
+    <parent link="right_3_hip" />
+    <child link="right_3_thigh" />
+    <origin xyz="-0.067999721 -0.18130710533 0.141652772944" />
+    <axis xyz="1.89968516112e-17 -0.788010592455 0.615661681591" />
+    <limit lower="0.0" upper="2.8797932657906435" effort="23.7" velocity="30" />
+  </joint>
+  <joint name="right_3_shank_joint" type="revolute">
+    <parent link="right_3_thigh" />
+    <child link="right_3_shank" />
+    <origin xyz="-0.214205733237 0.22328128774 0.0341355010072" />
+    <axis xyz="-9.86075621545e-32 -0.788010592455 0.615661681591" />
+    <limit lower="-1.6406094968746698" upper="0.0" effort="0" velocity="30" />
+    <mimic joint="right_3_crank_joint" multiplier="1" offset="0" />
+  </joint>
+  <joint name="right_3_wheel_joint" type="continuous">
+    <parent link="right_3_shank" />
+    <child link="right_3_wheel" />
+    <origin xyz="0.103966584641 -0.202735311096 -0.119639786177" />
+    <axis xyz="0 -0.788010592455 0.615661681591" />
+    <limit effort="5" velocity="50.4749219677" />
+  </joint>
+  <joint name="right_3_crank_joint" type="revolute">
+    <parent link="right_3_thigh" />
+    <child link="right_3_crank" />
+    <origin xyz="-5.55111512313e-17 0.0953244003441 -0.0744756240264" />
+    <axis xyz="-3.94430248618e-31 -0.788010592455 0.615661681591" />
+    <limit lower="-1.6406094968746698" upper="0.0" effort="23.7" velocity="30" />
+  </joint>
+  <joint name="right_3_rod_joint" type="revolute">
+    <parent link="right_3_crank" />
+    <child link="right_3_rod" />
+    <origin xyz="-0.00410218511617 0.0304870181228 0.0061890871264" />
+    <axis xyz="1.97215124309e-31 -0.788010592455 0.615661681591" />
+    <limit lower="0.0" upper="1.6406094968746698" effort="0" velocity="30" />
+    <mimic joint="right_3_crank_joint" multiplier="-1" offset="0" />
+  </joint>
+  <joint name="left_3_hip_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="left_3_hip" />
+    <origin xyz="0.170600002 0.0800000029 0.0094811948" />
+    <axis xyz="-1 -0 -0" />
+    <limit lower="0.0" upper="1.3264502315156905" effort="23.7" velocity="30" />
+  </joint>
+  <joint name="left_3_thigh_joint" type="revolute">
+    <parent link="left_3_hip" />
+    <child link="left_3_thigh" />
+    <origin xyz="0.0679997513278 0.181307119459 0.141652750112" />
+    <axis xyz="2.17678861112e-18 0.788010592455 0.615661681591" />
+    <limit lower="-2.8797932657906435" upper="0.0" effort="23.7" velocity="30" />
+  </joint>
+  <joint name="left_3_shank_joint" type="revolute">
+    <parent link="left_3_thigh" />
+    <child link="left_3_shank" />
+    <origin xyz="-0.214204757318 -0.207522075554 0.0464501406844" />
+    <axis xyz="-2.46518905386e-32 0.788010592455 0.615661681591" />
+    <limit lower="0.0" upper="1.6406094968746698" effort="0" velocity="30" />
+    <mimic joint="left_3_crank_joint" multiplier="1" offset="0" />
+  </joint>
+  <joint name="left_3_wheel_joint" type="continuous">
+    <parent link="left_3_shank" />
+    <child link="left_3_wheel" />
+    <origin xyz="0.103965209381 0.186896824269 -0.132015238184" />
+    <axis xyz="0 0.788010592455 0.615661681591" />
+    <limit effort="5" velocity="50.4749219677" />
+  </joint>
+  <joint name="left_3_crank_joint" type="revolute">
+    <parent link="left_3_thigh" />
+    <child link="left_3_crank" />
+    <origin xyz="-1.38777878078e-17 -0.0953243995561 -0.0744756234107" />
+    <axis xyz="2.46518905386e-32 0.788010592455 0.615661681591" />
+    <limit lower="0.0" upper="1.6406094968746698" effort="23.7" velocity="30" />
+  </joint>
+  <joint name="left_3_rod_joint" type="revolute">
+    <parent link="left_3_crank" />
+    <child link="left_3_rod" />
+    <origin xyz="-0.00410203423101 -0.0367911325612 0.00126382074045" />
+    <axis xyz="0 0.788010592455 0.615661681591" />
+    <limit lower="-1.6406094968746698" upper="0.0" effort="0" velocity="30" />
+    <mimic joint="left_3_crank_joint" multiplier="-1" offset="0" />
+  </joint>
+  <joint name="right_4_hip_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="right_4_hip" />
+    <origin xyz="0.170600002 -0.0800000029 0.0094811948" />
+    <axis xyz="-1 -2.36658271566e-30 3.15544362088e-30" />
+    <limit lower="-1.3264502315156905" upper="0.0" effort="23.7" velocity="30" />
+  </joint>
+  <joint name="right_4_thigh_joint" type="revolute">
+    <parent link="right_4_hip" />
+    <child link="right_4_thigh" />
+    <origin xyz="0.067999723 -0.18130725033 0.141652666944" />
+    <axis xyz="1.34774099537e-17 -0.788010592455 0.615661681591" />
+    <limit lower="0.0" upper="2.8797932657906435" effort="23.7" velocity="30" />
+  </joint>
+  <joint name="right_4_shank_joint" type="revolute">
+    <parent link="right_4_thigh" />
+    <child link="right_4_shank" />
+    <origin xyz="-0.214207260588 0.223279951309 0.0341339736582" />
+    <axis xyz="-2.95822686464e-31 -0.788010592455 0.615661681591" />
+    <limit lower="-1.6406094968746698" upper="0.0" effort="0" velocity="30" />
+    <mimic joint="right_4_crank_joint" multiplier="1" offset="0" />
+  </joint>
+  <joint name="right_4_wheel_joint" type="continuous">
+    <parent link="right_4_shank" />
+    <child link="right_4_wheel" />
+    <origin xyz="0.103968587273 -0.202734633433 -0.119639034035" />
+    <axis xyz="0 -0.788010592455 0.615661681591" />
+    <limit effort="5" velocity="50.4749219677" />
+  </joint>
+  <joint name="right_4_crank_joint" type="revolute">
+    <parent link="right_4_thigh" />
+    <child link="right_4_crank" />
+    <origin xyz="-1.38777878078e-17 0.0953244003441 -0.0744756240264" />
+    <axis xyz="-2.95822686464e-31 -0.788010592455 0.615661681591" />
+    <limit lower="-1.6406094968746698" upper="0.0" effort="23.7" velocity="30" />
+  </joint>
+  <joint name="right_4_rod_joint" type="revolute">
+    <parent link="right_4_crank" />
+    <child link="right_4_rod" />
+    <origin xyz="-0.00410239995478 0.03048698826 0.00618905628315" />
+    <axis xyz="0 -0.788010592455 0.615661681591" />
+    <limit lower="0.0" upper="1.6406094968746698" effort="0" velocity="30" />
+    <mimic joint="right_4_crank_joint" multiplier="-1" offset="0" />
+  </joint>
+  <joint name="left_4_hip_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="left_4_hip" />
+    <origin xyz="-0.170600002 0.0800000029 0.0094811948" />
+    <axis xyz="-1 3.94430452611e-31 1.57772181044e-30" />
+    <limit lower="0.0" upper="1.3264502315156905" effort="23.7" velocity="30" />
+  </joint>
+  <joint name="left_4_thigh_joint" type="revolute">
+    <parent link="left_4_hip" />
+    <child link="left_4_thigh" />
+    <origin xyz="-0.0679996846722 0.181307264459 0.141652491112" />
+    <axis xyz="2.31104204643e-19 0.788010592455 0.615661681591" />
+    <limit lower="-2.8797932657906435" upper="0.0" effort="23.7" velocity="30" />
+  </joint>
+  <joint name="left_4_shank_joint" type="revolute">
+    <parent link="left_4_thigh" />
+    <child link="left_4_shank" />
+    <origin xyz="-0.214204757318 -0.207522075554 0.0464501406844" />
+    <axis xyz="-2.46518905386e-32 0.788010592455 0.615661681591" />
+    <limit lower="0.0" upper="1.6406094968746698" effort="0" velocity="30" />
+    <mimic joint="left_4_crank_joint" multiplier="1" offset="0" />
+  </joint>
+  <joint name="left_4_wheel_joint" type="continuous">
+    <parent link="left_4_shank" />
+    <child link="left_4_wheel" />
+    <origin xyz="0.103965209381 0.186896824269 -0.132015238184" />
+    <axis xyz="0 0.788010592455 0.615661681591" />
+    <limit effort="5" velocity="50.4749219677" />
+  </joint>
+  <joint name="left_4_crank_joint" type="revolute">
+    <parent link="left_4_thigh" />
+    <child link="left_4_crank" />
+    <origin xyz="0 -0.0953243995561 -0.0744756234107" />
+    <axis xyz="2.46518905386e-32 0.788010592455 0.615661681591" />
+    <limit lower="0.0" upper="1.6406094968746698" effort="23.7" velocity="30" />
+  </joint>
+  <joint name="left_4_rod_joint" type="revolute">
+    <parent link="left_4_crank" />
+    <child link="left_4_rod" />
+    <origin xyz="-0.00410203423101 -0.0367911325612 0.00126382074045" />
+    <axis xyz="0 0.788010592455 0.615661681591" />
+    <limit lower="-1.6406094968746698" upper="0.0" effort="0" velocity="30" />
+    <mimic joint="left_4_crank_joint" multiplier="-1" offset="0" />
+  </joint>
+</robot>

@@ -1,0 +1,15 @@
+/.envs/
+/.tools/
+/.venv-mujoco-windows/
+/.venv-rc2027-tools/
+/.venv-sim2sim/
+/.go2-mujoco-preview/
+/.go2-policy-demo/
+/.go2w-policy-demo/
+/.rc2027-live/
+/unitree_rl_gym-main/
+/unitree_rl_gym_team/
+/runs/
+/logs/
+/tmp/
+*.log

@@ -1,0 +1,13 @@
+--- a/legged_gym/envs/__init__.py
++++ b/legged_gym/envs/__init__.py
+@@ -15,3 +15,10 @@
+ task_registry.register( "h1", H1Robot, H1RoughCfg(), H1RoughCfgPPO())
+ task_registry.register( "h1_2", H1_2Robot, H1_2RoughCfg(), H1_2RoughCfgPPO())
+ task_registry.register( "g1", G1Robot, G1RoughCfg(), G1RoughCfgPPO())
++
++from .rc2027.rc2027_env import RC2027Go2
++from .rc2027.rc2027_config import RC2027Go2Cfg, RC2027Go2CfgPPO
++task_registry.register("rc2027_go2", RC2027Go2, RC2027Go2Cfg(), RC2027Go2CfgPPO())
++
++from .rc2027.turn_env import TurnEnv, TurnCfg, TurnPPOCfg
++task_registry.register("rc2027_turn", TurnEnv, TurnCfg(), TurnPPOCfg())
