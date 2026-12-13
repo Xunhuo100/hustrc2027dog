@@ -214,7 +214,7 @@ void dlio::OdomNode::getParams() {
   // Frames
   dlio::declare_param(this, "frames/odom", this->odom_frame, "odom");
   dlio::declare_param(this, "frames/baselink", this->baselink_frame, "base");
-  dlio::declare_param(this, "frames/lidar", this->lidar_frame, "lidar");
+  dlio::declare_param(this, "frames/lidar", this->lidar_frame, "livox_frame");
   dlio::declare_param(this, "frames/imu", this->imu_frame, "imu");
 
   // Deskew Flag

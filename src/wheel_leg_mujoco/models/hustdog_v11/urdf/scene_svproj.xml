@@ -220,6 +220,8 @@
         </body>
       </body>
       <site name="imu_in_body" pos="0 0 0" size="0.005" group="4" rgba="0 1 0 1" />
+      <!-- SolidWorks Mid-360 assembly root expressed in the base frame. -->
+      <site name="livox_frame" pos="0.17799999 0 0.05109722" quat="0 0 0.70710678 0.70710678" size="0.006" group="4" rgba="0 0.6 1 1" />
     </body>
   </worldbody>
   <equality>

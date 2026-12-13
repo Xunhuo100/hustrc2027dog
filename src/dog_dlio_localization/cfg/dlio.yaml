@@ -27,11 +27,13 @@
                                  0.,  0.,  1. ]
     imu/intrinsics/gyro/bias: [ 0.0, 0.0, 0.0 ]
 
-    extrinsics/baselink2imu/t: [ 0.006253, -0.011775, 0.007645 ]
-    extrinsics/baselink2imu/R: [ 1.,  0.,  0.,
-                                 0.,  1.,  0.,
-                                 0.,  0.,  1. ]
-    extrinsics/baselink2lidar/t: [ 0.,  0.,  0. ]
-    extrinsics/baselink2lidar/R: [ 1.,  0.,  0.,
-                                   0.,  1.,  0.,
-                                   0.,  0.,  1. ]
+    # 与 dog_sensor_bringup/config/sensors.yaml 相同，来源为 SolidWorks
+    # Mid-360 总成根坐标到 base 的 CAD 变换。平移单位 m。
+    extrinsics/baselink2imu/t: [ 0.17799999, 0.00000000, 0.05109722 ]
+    extrinsics/baselink2imu/R: [ -1., 0., 0.,
+                                  0., 0., 1.,
+                                  0., 1., 0. ]
+    extrinsics/baselink2lidar/t: [ 0.17799999, 0.00000000, 0.05109722 ]
+    extrinsics/baselink2lidar/R: [ -1., 0., 0.,
+                                    0., 0., 1.,
+                                    0., 1., 0. ]
