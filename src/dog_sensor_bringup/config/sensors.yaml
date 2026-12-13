@@ -1,0 +1,10 @@
+dog_sensor_tf:
+  ros__parameters:
+    base_frame: base
+    lidar_frame: livox_frame
+    imu_frame: imu
+    # 仿真假设。替换为 CAD 导出或标定结果后才用于实机。
+    lidar_translation: [0.0, 0.0, 0.0]
+    lidar_rpy: [0.0, 0.0, 0.0]
+    imu_translation: [0.0, 0.0, 0.0]
+    imu_rpy: [0.0, 0.0, 0.0]
