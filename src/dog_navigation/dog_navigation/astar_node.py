@@ -81,7 +81,11 @@ class DogAStarNavigation(Node):
         start, goal = cell(sx, sy), cell(gx, gy)
         if not (0 <= start[0] < info.width and 0 <= start[1] < info.height): return []
         if not (0 <= goal[0] < info.width and 0 <= goal[1] < info.height): return []
-        def free(c): return 0 <= c[0] < info.width and 0 <= c[1] < info.height and self.grid.data[c[1] * info.width + c[0]] < 50
+        def free(c):
+            if not (0 <= c[0] < info.width and 0 <= c[1] < info.height):
+                return False
+            value = self.grid.data[c[1] * info.width + c[0]]
+            return 0 <= value < 50
         if not free(goal): return []
         queue, came, cost = [(0, start)], {}, {start: 0}
         while queue:
