@@ -22,13 +22,13 @@ float deg2rad(float degrees)
 
 float xy2theta( const float & _x, const float & _y )
 {
-    if ( _x >= 0 & _y >= 0) 
+    if ( _x >= 0 & _y >= 0)
         return (180/M_PI) * atan(_y / _x);
 
-    if ( _x < 0 & _y >= 0) 
+    if ( _x < 0 & _y >= 0)
         return 180 - ( (180/M_PI) * atan(_y / (-_x)) );
 
-    if ( _x < 0 & _y < 0) 
+    if ( _x < 0 & _y < 0)
         return 180 + ( (180/M_PI) * atan(_y / _x) );
 
     if ( _x >= 0 & _y < 0)
@@ -39,13 +39,13 @@ float xy2theta( const float & _x, const float & _y )
 
 MatrixXd circshift( MatrixXd &_mat, int _num_shift )
 {
-    // shift columns to right direction 
+    // shift columns to right direction
     assert(_num_shift >= 0);
 
     if( _num_shift == 0 )
     {
         MatrixXd shifted_mat( _mat );
-        return shifted_mat; // Early return 
+        return shifted_mat; // Early return
     }
 
     MatrixXd shifted_mat = MatrixXd::Zero( _mat.rows(), _mat.cols() );
@@ -75,16 +75,16 @@ double SCManager::distDirectSC ( MatrixXd &_sc1, MatrixXd &_sc2 )
     {
         VectorXd col_sc1 = _sc1.col(col_idx);
         VectorXd col_sc2 = _sc2.col(col_idx);
-        
+
         if( col_sc1.norm() == 0 | col_sc2.norm() == 0 )
-            continue; // don't count this sector pair. 
+            continue; // don't count this sector pair.
 
         double sector_similarity = col_sc1.dot(col_sc2) / (col_sc1.norm() * col_sc2.norm());
 
         sum_sector_similarity = sum_sector_similarity + sector_similarity;
         num_eff_cols = num_eff_cols + 1;
     }
-    
+
     double sc_sim = sum_sector_similarity / num_eff_cols;
     return 1.0 - sc_sim;
 
@@ -121,7 +121,7 @@ std::pair<double, int> SCManager::distanceBtnScanContext( MatrixXd &_sc1, Matrix
     MatrixXd vkey_sc2 = makeSectorkeyFromScancontext( _sc2 );
     int argmin_vkey_shift = fastAlignUsingVkey( vkey_sc1, vkey_sc2 );
 
-    const int SEARCH_RADIUS = round( 0.5 * SEARCH_RATIO * _sc1.cols() ); // a half of search range 
+    const int SEARCH_RADIUS = round( 0.5 * SEARCH_RATIO * _sc1.cols() ); // a half of search range
     std::vector<int> shift_idx_search_space { argmin_vkey_shift };
     for ( int ii = 1; ii < SEARCH_RADIUS + 1; ii++ )
     {
@@ -130,7 +130,7 @@ std::pair<double, int> SCManager::distanceBtnScanContext( MatrixXd &_sc1, Matrix
     }
     std::sort(shift_idx_search_space.begin(), shift_idx_search_space.end());
 
-    // 2. fast columnwise diff 
+    // 2. fast columnwise diff
     int argmin_shift = 0;
     double min_sc_dist = 10000000;
     for ( int num_shift: shift_idx_search_space )
@@ -164,7 +164,7 @@ MatrixXd SCManager::makeScancontext( pcl::PointCloud<SCPointType> & _scan_down )
     int ring_idx, sctor_idx;
     for (int pt_idx = 0; pt_idx < num_pts_scan_down; pt_idx++)
     {
-        pt.x = _scan_down.points[pt_idx].x; 
+        pt.x = _scan_down.points[pt_idx].x;
         pt.y = _scan_down.points[pt_idx].y;
         pt.z = _scan_down.points[pt_idx].z + LIDAR_HEIGHT; // naive adding is ok (all points should be > 0).
 
@@ -179,7 +179,7 @@ MatrixXd SCManager::makeScancontext( pcl::PointCloud<SCPointType> & _scan_down )
         ring_idx = std::max( std::min( PC_NUM_RING, int(ceil( (azim_range / PC_MAX_RADIUS) * PC_NUM_RING )) ), 1 );
         sctor_idx = std::max( std::min( PC_NUM_SECTOR, int(ceil( (azim_angle / 360.0) * PC_NUM_SECTOR )) ), 1 );
 
-        // taking maximum z 
+        // taking maximum z
         if ( desc(ring_idx-1, sctor_idx-1) < pt.z ) // -1 means cpp starts from 0
             desc(ring_idx-1, sctor_idx-1) = pt.z; // update for taking maximum value at that bin
     }
@@ -198,7 +198,7 @@ MatrixXd SCManager::makeScancontext( pcl::PointCloud<SCPointType> & _scan_down )
 
 MatrixXd SCManager::makeRingkeyFromScancontext( Eigen::MatrixXd &_desc )
 {
-    /* 
+    /*
      * summary: rowwise mean vector
     */
     Eigen::MatrixXd invariant_key(_desc.rows(), 1);
@@ -214,7 +214,7 @@ MatrixXd SCManager::makeRingkeyFromScancontext( Eigen::MatrixXd &_desc )
 
 MatrixXd SCManager::makeSectorkeyFromScancontext( Eigen::MatrixXd &_desc )
 {
-    /* 
+    /*
      * summary: columnwise mean vector
     */
     Eigen::MatrixXd variant_key(1, _desc.cols());
@@ -230,12 +230,12 @@ MatrixXd SCManager::makeSectorkeyFromScancontext( Eigen::MatrixXd &_desc )
 
 void SCManager::makeAndSaveScancontextAndKeys( pcl::PointCloud<SCPointType> & _scan_down )
 {
-    Eigen::MatrixXd sc = makeScancontext(_scan_down); // v1 
+    Eigen::MatrixXd sc = makeScancontext(_scan_down); // v1
     Eigen::MatrixXd ringkey = makeRingkeyFromScancontext( sc );
     Eigen::MatrixXd sectorkey = makeSectorkeyFromScancontext( sc );
     std::vector<float> polarcontext_invkey_vec = eig2stdvec( ringkey );
 
-    polarcontexts_.push_back( sc ); 
+    polarcontexts_.push_back( sc );
     polarcontext_invkeys_.push_back( ringkey );
     polarcontext_vkeys_.push_back( sectorkey );
     polarcontext_invkeys_mat_.push_back( polarcontext_invkey_vec );
@@ -259,13 +259,13 @@ std::pair<int, float> SCManager::detectLoopClosureID ( void )
     auto curr_key = polarcontext_invkeys_mat_.back(); // current observation (query)
     auto curr_desc = polarcontexts_.back(); // current observation (query)
 
-    /* 
+    /*
      * step 1: candidates from ringkey tree_
      */
     if( polarcontext_invkeys_mat_.size() < 2)
     {
         std::pair<int, float> result {loop_id, 0.0};
-        return result; // Early return 
+        return result; // Early return
     }
 
     // tree_ reconstruction (not mandatory to make everytime)
@@ -276,37 +276,37 @@ std::pair<int, float> SCManager::detectLoopClosureID ( void )
         polarcontext_invkeys_to_search_.clear();
         polarcontext_invkeys_to_search_.assign( polarcontext_invkeys_mat_.begin(), polarcontext_invkeys_mat_.end() - 1 ) ;
 
-        polarcontext_tree_.reset(); 
+        polarcontext_tree_.reset();
         polarcontext_tree_ = std::make_unique<InvKeyTree>(PC_NUM_RING /* dim */, polarcontext_invkeys_to_search_, 10 /* max leaf */ );
         // tree_ptr_->index->buildIndex(); // inernally called in the constructor of InvKeyTree (for detail, refer the nanoflann and KDtreeVectorOfVectorsAdaptor)
         t_tree_construction.toc("Tree construction");
     }
     tree_making_period_conter = tree_making_period_conter + 1;
-        
+
     double min_dist = 10000000; // init with somthing large
     int nn_align = 0;
     int nn_idx = 0;
 
     // knn search
     const int num_candidates = std::min(NUM_CANDIDATES_FROM_TREE, static_cast<int>(polarcontext_invkeys_to_search_.size()));
-    std::vector<size_t> candidate_indexes( num_candidates ); 
+    std::vector<size_t> candidate_indexes( num_candidates );
     std::vector<float> out_dists_sqr( num_candidates );
 
     TicToc t_tree_search;
     nanoflann::KNNResultSet<float> knnsearch_result( num_candidates );
     knnsearch_result.init( &candidate_indexes[0], &out_dists_sqr[0] );
-    polarcontext_tree_->index->findNeighbors( knnsearch_result, &curr_key[0] /* query */, nanoflann::SearchParams(10) ); 
+    polarcontext_tree_->index->findNeighbors( knnsearch_result, &curr_key[0] /* query */, nanoflann::SearchParams(10) );
     t_tree_search.toc("Tree search");
 
-    /* 
+    /*
      *  step 2: pairwise distance (find optimal columnwise best-fit using cosine distance)
      */
-    TicToc t_calc_dist;   
+    TicToc t_calc_dist;
     for ( int candidate_iter_idx = 0; candidate_iter_idx < num_candidates; candidate_iter_idx++ )
     {
         MatrixXd polarcontext_candidate = polarcontexts_[ candidate_indexes[candidate_iter_idx] ];
-        std::pair<double, int> sc_dist_result = distanceBtnScanContext( curr_desc, polarcontext_candidate ); 
-        
+        std::pair<double, int> sc_dist_result = distanceBtnScanContext( curr_desc, polarcontext_candidate );
+
         double candidate_dist = sc_dist_result.first;
         int candidate_align = sc_dist_result.second;
 
@@ -320,20 +320,20 @@ std::pair<int, float> SCManager::detectLoopClosureID ( void )
     }
     t_calc_dist.toc("Distance calc");
 
-    /* 
+    /*
      * loop threshold check
      */
     if( min_dist < SC_DIST_THRES)
     {
-        loop_id = nn_idx; 
-    
-        // std::cout.precision(3); 
+        loop_id = nn_idx;
+
+        // std::cout.precision(3);
         cout << "[Init found] Nearest distance: " << min_dist << " btn " << polarcontexts_.size()-1 << " and " << nn_idx << "." << endl;
         cout << "[Init found] yaw diff: " << nn_align * PC_UNIT_SECTORANGLE << " deg." << endl;
     }
     else
     {
-        std::cout.precision(3); 
+        std::cout.precision(3);
         cout << "[Not loop] Nearest distance: " << min_dist << " btn " << polarcontexts_.size()-1 << " and " << nn_idx << "." << endl;
         cout << "[Not loop] yaw diff: " << nn_align * PC_UNIT_SECTORANGLE << " deg." << endl;
     }
