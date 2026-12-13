@@ -1,0 +1,10 @@
+dog_relocalization_server:
+  ros__parameters:
+    pointcloud_topic: /livox/lidar
+    relocalization/map_dir: ""
+    relocalization/global_map_path: ""
+    relocalization/output_pose_yaml: /tmp/dog_initial_pose.yaml
+    relocalization/icp_coarse_distance: 2.5
+    relocalization/icp_fine_distance: 0.5
+    relocalization/max_fitness_score: 2.0
+    relocalization/voxel_leaf_size: 0.25
