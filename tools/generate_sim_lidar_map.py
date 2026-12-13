@@ -31,7 +31,8 @@ def scan_pose(mujoco, model, data, pose, height, rays, max_range):
         angle = yaw + 2.0 * math.pi * i / rays
         direction = np.array([math.cos(angle), math.sin(angle), 0.0], dtype=np.float64)
         geomid = np.array([-1], dtype=np.int32)
-        distance = mujoco.mj_ray(model, data, origin, direction, None, 1, -1, geomid)
+        geomgroup = np.ones(6, dtype=np.uint8)
+        distance = mujoco.mj_ray(model, data, origin, direction, geomgroup, 1, -1, geomid)
         if distance >= 0.0 and distance <= max_range:
             hits.append(origin + distance * direction)
     return np.asarray(hits, dtype=np.float32)
