@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.8)
+project(dog_navigation)
+find_package(ament_cmake REQUIRED)
+find_package(ament_cmake_python REQUIRED)
+ament_python_install_package(${PROJECT_NAME})
+install(PROGRAMS scripts/dog_astar_navigation scripts/dog_twist_adapter DESTINATION lib/${PROJECT_NAME})
+install(DIRECTORY config launch DESTINATION share/${PROJECT_NAME})
+ament_package()

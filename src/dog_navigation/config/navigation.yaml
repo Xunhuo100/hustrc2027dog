@@ -1,0 +1,19 @@
+dog_astar_navigation:
+  ros__parameters:
+    grid_topic: /dog/perception/grid_map
+    odom_topic: /dog/odometry
+    target_x: 1.5
+    target_y: 0.5
+    target_yaw: 0.0
+    max_linear_speed: 0.3
+    max_angular_speed: 0.6
+    linear_kp: 0.8
+    angular_kp: 1.5
+    goal_tolerance: 0.15
+dog_twist_adapter:
+  ros__parameters:
+    input_topic: /cmd_vel_navigation
+    output_topic: /cmd_vel_sim
+    allow_real_motion: false
+    max_linear_speed: 0.3
+    max_angular_speed: 0.6

@@ -1,0 +1,4 @@
+#!/usr/bin/env python3
+from dog_navigation.astar_node import main
+if __name__ == "__main__":
+    main()
