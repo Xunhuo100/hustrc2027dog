@@ -75,7 +75,7 @@ private:
                                   const Eigen::Quaternionf& orientation,
                                   pcl::PointCloud<PointType>::ConstPtr keyframe);
 
-  void getNextPose();
+  bool getNextPose();
   bool imuMeasFromTimeRange(double start_time, double end_time,
                             boost::circular_buffer<ImuMeas>::reverse_iterator& begin_imu_it,
                             boost::circular_buffer<ImuMeas>::reverse_iterator& end_imu_it);
@@ -219,13 +219,13 @@ private:
   bool new_submap_is_ready;
   std::future<void> submap_future;
   std::condition_variable submap_build_cv;
-  bool main_loop_running;
+  bool main_loop_running = false;
   std::mutex main_loop_running_mutex;
 
   // Timestamps
   rclcpp::Time scan_header_stamp;
   double scan_stamp;
-  double prev_scan_stamp;
+  double prev_scan_stamp = 0.;
   double scan_dt;
   std::vector<double> comp_times;
   std::vector<double> imu_rates;
@@ -335,6 +335,8 @@ private:
   bool deskew_;
 
   double gravity_;
+  bool accel_in_g_ = true;
+  std::atomic<int64_t> last_match_ns_{0};
 
   bool time_offset_;
 

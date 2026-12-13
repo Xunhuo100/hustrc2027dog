@@ -43,13 +43,13 @@
 
 ## 外参处理
 
-`dog_sensor_bringup/config/sensors.yaml` 当前使用零外参仿真假设。实机前必须替换为以下来源之一。
+`dog_sensor_bringup/config/sensors.yaml` 当前使用 SolidWorks 导出的 Mid-360 总成根外参。当前值为平移 `[0.17799999, 0, 0.05109722]` m 和 RPY `[1.57079633, 0, 3.14159265]` rad，来源与计算过程见 `docs/sensor_extrinsics.md`。实机前仍需用光学中心坐标和现场标定确认。
 
 1. 从 SolidWorks 装配体导出雷达和 IMU 基准坐标。
 2. 使用平面、角点和手眼标定重新估计外参。
 3. 在 MuJoCo 中使用仿真外参完成算法链路验证。
 
-参数来源应记录在提交说明和 YAML 注释中。零外参不能用于实机定位。
+参数来源应记录在提交说明和 YAML 注释中。重定位服务会根据 `relocalization/base_to_lidar_*` 将 Scan Context 和 ICP 得到的雷达位姿转换为 DLIO 所需的机身 `base` 初始位姿。这两组参数必须与 `sensors.yaml` 同步。
 
 ## 仿真地图
 

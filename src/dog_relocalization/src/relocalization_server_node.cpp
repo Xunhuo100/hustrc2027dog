@@ -1,11 +1,15 @@
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <fstream>
+#include <iomanip>
 #include <mutex>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
 #include <Eigen/Dense>
+#include <Eigen/Geometry>
 #include <pcl/common/transforms.h>
 #include <pcl/filters/filter.h>
 #include <pcl/filters/voxel_grid.h>
@@ -30,6 +34,11 @@ public:
     this->declare_parameter<std::string>("relocalization/map_dir", "");
     this->declare_parameter<std::string>("relocalization/global_map_path", "");
     this->declare_parameter<std::string>("relocalization/output_pose_yaml", "/tmp/dlio_initial_pose.yaml");
+    this->declare_parameter<bool>("relocalization/output_base_pose", true);
+    this->declare_parameter<std::vector<double>>(
+      "relocalization/base_to_lidar_translation", {0.0, 0.0, 0.0});
+    this->declare_parameter<std::vector<double>>(
+      "relocalization/base_to_lidar_rpy", {0.0, 0.0, 0.0});
     this->declare_parameter<double>("relocalization/icp_coarse_distance", 2.5);
     this->declare_parameter<double>("relocalization/icp_fine_distance", 0.5);
     this->declare_parameter<double>("relocalization/max_fitness_score", 2.0);
@@ -39,12 +48,29 @@ public:
     this->get_parameter("relocalization/map_dir", this->map_dir_);
     this->get_parameter("relocalization/global_map_path", this->global_map_path_);
     this->get_parameter("relocalization/output_pose_yaml", this->output_pose_yaml_);
+    this->get_parameter("relocalization/output_base_pose", this->output_base_pose_);
+    std::vector<double> base_to_lidar_translation;
+    std::vector<double> base_to_lidar_rpy;
+    this->get_parameter("relocalization/base_to_lidar_translation", base_to_lidar_translation);
+    this->get_parameter("relocalization/base_to_lidar_rpy", base_to_lidar_rpy);
+    if (base_to_lidar_translation.size() != 3 || base_to_lidar_rpy.size() != 3) {
+      throw std::runtime_error("base_to_lidar extrinsics must contain three values");
+    }
+    const Eigen::AngleAxisf yaw(static_cast<float>(base_to_lidar_rpy[2]), Eigen::Vector3f::UnitZ());
+    const Eigen::AngleAxisf pitch(static_cast<float>(base_to_lidar_rpy[1]), Eigen::Vector3f::UnitY());
+    const Eigen::AngleAxisf roll(static_cast<float>(base_to_lidar_rpy[0]), Eigen::Vector3f::UnitX());
+    this->base_to_lidar_.setIdentity();
+    this->base_to_lidar_.block<3, 3>(0, 0) = (yaw * pitch * roll).toRotationMatrix();
+    this->base_to_lidar_.block<3, 1>(0, 3) = Eigen::Vector3f(
+      static_cast<float>(base_to_lidar_translation[0]),
+      static_cast<float>(base_to_lidar_translation[1]),
+      static_cast<float>(base_to_lidar_translation[2]));
     this->get_parameter("relocalization/icp_coarse_distance", this->icp_coarse_distance_);
     this->get_parameter("relocalization/icp_fine_distance", this->icp_fine_distance_);
     this->get_parameter("relocalization/max_fitness_score", this->max_fitness_score_);
     this->get_parameter("relocalization/voxel_leaf_size", this->voxel_leaf_size_);
 
-    this->loadMapDatabase();
+    if (!this->loadMapDatabase()) throw std::runtime_error("Invalid relocalization database");
 
     this->pointcloud_sub_ = this->create_subscription<sensor_msgs::msg::PointCloud2>(
       this->pointcloud_topic_, rclcpp::SensorDataQoS(),
@@ -68,6 +94,7 @@ private:
     std::lock_guard<std::mutex> lock(this->latest_cloud_mutex_);
     this->latest_cloud_ = cloud;
     this->latest_stamp_ = msg->header.stamp;
+    received_ = std::chrono::steady_clock::now();
   }
 
   void preprocessCloud(const PointCloudPtr& cloud) const {
@@ -96,6 +123,13 @@ private:
       if (!this->latest_cloud_ || this->latest_cloud_->empty()) {
         response->success = false;
         response->message = "No pointcloud received.";
+        return;
+      }
+      const auto age = (this->now() - rclcpp::Time(latest_stamp_)).seconds();
+      if (age < -0.05 || age > 0.5 ||
+          std::chrono::steady_clock::now() - received_ > std::chrono::milliseconds(500)) {
+        response->success = false;
+        response->message = "Point cloud is stale or has an incompatible clock.";
         return;
       }
       pcl::copyPointCloud(*this->latest_cloud_, *query);
@@ -206,7 +240,7 @@ private:
     T_corr = T_current * T_corr;
     fitness = icp.getFitnessScore();
 
-    if (!icp.hasConverged() || fitness > this->max_fitness_score_) {
+    if (!icp.hasConverged() || !std::isfinite(fitness) || fitness > this->max_fitness_score_) {
       RCLCPP_WARN(this->get_logger(), "ICP rejected. converged=%d fitness=%.4f", icp.hasConverged(), fitness);
       return false;
     }
@@ -219,8 +253,9 @@ private:
   }
 
   bool writeInitialPoseYaml(const Eigen::Matrix4f& pose) const {
-    Eigen::Matrix3f R = pose.block<3, 3>(0, 0);
-    Eigen::Vector3f t = pose.block<3, 1>(0, 3);
+    const Eigen::Matrix4f output_pose = this->output_base_pose_ ? pose * this->base_to_lidar_.inverse() : pose;
+    Eigen::Matrix3f R = output_pose.block<3, 3>(0, 0);
+    Eigen::Vector3f t = output_pose.block<3, 1>(0, 3);
     const float yaw_rad = std::atan2(R(1, 0), R(0, 0));
     const float pitch_rad = std::atan2(-R(2, 0), std::sqrt(R(2, 1) * R(2, 1) + R(2, 2) * R(2, 2)));
     const float roll_rad = std::atan2(R(2, 1), R(2, 2));
@@ -231,6 +266,7 @@ private:
       return false;
     }
 
+    yaml << std::showpoint;
     yaml << "dlio_odom_node:\n";
     yaml << "  ros__parameters:\n";
     yaml << "    initial_pose:\n";
@@ -247,6 +283,8 @@ private:
   std::string map_dir_;
   std::string global_map_path_;
   std::string output_pose_yaml_;
+  bool output_base_pose_;
+  Eigen::Matrix4f base_to_lidar_ = Eigen::Matrix4f::Identity();
   double icp_coarse_distance_;
   double icp_fine_distance_;
   double max_fitness_score_;
@@ -259,6 +297,7 @@ private:
 
   PointCloudPtr latest_cloud_;
   builtin_interfaces::msg::Time latest_stamp_;
+  std::chrono::steady_clock::time_point received_;
   std::mutex latest_cloud_mutex_;
 
   rclcpp::Subscription<sensor_msgs::msg::PointCloud2>::SharedPtr pointcloud_sub_;

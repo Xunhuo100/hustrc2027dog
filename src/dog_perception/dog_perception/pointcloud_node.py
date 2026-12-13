@@ -6,6 +6,8 @@ import rclpy
 from geometry_msgs.msg import Point
 from nav_msgs.msg import OccupancyGrid
 from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
+from std_msgs.msg import Header
 from rclpy.duration import Duration
 from sensor_msgs.msg import PointCloud2, PointField
 from sensor_msgs_py import point_cloud2
@@ -32,6 +34,7 @@ class DogPointcloudPerception(Node):
         self.z_min = float(self.declare_parameter("z_min", 0.08).value)
         self.z_max = float(self.declare_parameter("z_max", 1.8).value)
         self.voxel = float(self.declare_parameter("voxel_size", 0.08).value)
+        self.ground_z = float(self.declare_parameter("ground_z", 0.0).value)
         self.ground_band = float(self.declare_parameter("ground_band", 0.06).value)
         self.cluster_radius = float(self.declare_parameter("cluster_radius", 0.25).value)
         self.min_cluster_size = int(self.declare_parameter("min_cluster_size", 5).value)
@@ -44,19 +47,27 @@ class DogPointcloudPerception(Node):
         self.ground_pub = self.create_publisher(PointCloud2, "/dog/perception/ground_cloud", 5)
         self.grid_pub = self.create_publisher(OccupancyGrid, "/dog/perception/grid_map", 5)
         self.marker_pub = self.create_publisher(MarkerArray, "/dog/perception/obstacle_markers", 5)
-        self.sub = self.create_subscription(PointCloud2, self.cloud_topic, self.callback, 5)
+        self.sub = self.create_subscription(PointCloud2, self.cloud_topic, self.callback, qos_profile_sensor_data)
         self.tf_buffer = tf2_ros.Buffer()
         self.tf_listener = tf2_ros.TransformListener(self.tf_buffer, self)
         self.warned_tf = False
-        self.get_logger().info("Perception listening to %s, output frame %s", self.cloud_topic, self.frame_id)
+        self.get_logger().info(f"Perception listening to {self.cloud_topic}, output frame {self.frame_id}")
 
     def callback(self, msg):
-        points = np.asarray(list(point_cloud2.read_points(msg, field_names=("x", "y", "z"), skip_nans=True)), dtype=np.float32)
+        if not msg.width or not msg.height or not {"x", "y", "z"}.issubset(f.name for f in msg.fields):
+            return
+        raw = point_cloud2.read_points(msg, field_names=("x", "y", "z"), skip_nans=True)
+        if isinstance(raw, np.ndarray) and raw.dtype.names:
+            points = np.column_stack([raw[k] for k in ("x", "y", "z")]).astype(np.float32)
+        else:
+            points = np.asarray(list(raw), dtype=np.float32)
         if points.size == 0:
             return
         points = points.reshape((-1, 3))
         points = points[np.isfinite(points).all(axis=1)]
-        source_frame = msg.header.frame_id or "livox_frame"
+        if not points.size or not msg.header.frame_id:
+            return
+        source_frame = msg.header.frame_id
         if source_frame != self.frame_id:
             try:
                 transform = self.tf_buffer.lookup_transform(
@@ -65,24 +76,27 @@ class DogPointcloudPerception(Node):
                 points = self._transform(points, transform.transform)
             except (tf2_ros.LookupException, tf2_ros.ConnectivityException, tf2_ros.ExtrapolationException):
                 if not self.warned_tf:
-                    self.get_logger().warning("Waiting for TF %s <- %s", self.frame_id, source_frame)
+                    self.get_logger().warning(f"Waiting for TF {self.frame_id} <- {source_frame}")
                     self.warned_tf = True
                 return
         points = points[(points[:, 0] >= self.x_min) & (points[:, 0] < self.x_max) &
                         (points[:, 1] >= self.y_min) & (points[:, 1] < self.y_max)]
-        ground = points[(points[:, 2] >= -self.ground_band) & (points[:, 2] <= self.ground_band)]
-        obstacles = points[(points[:, 2] >= self.z_min) & (points[:, 2] <= self.z_max)]
+        height = points[:, 2] - self.ground_z
+        ground = points[np.abs(height) <= self.ground_band]
+        obstacles = points[(height >= self.z_min) & (height <= self.z_max)]
         if self.voxel > 0 and len(obstacles):
             keys = np.floor(obstacles / self.voxel).astype(np.int32)
             _, unique = np.unique(keys, axis=0, return_index=True)
             obstacles = obstacles[np.sort(unique)]
         clusters = self._clusters(obstacles)
         grid = self._grid(clusters)
+        grid.header.stamp = msg.header.stamp
         self.grid_pub.publish(grid)
         self.marker_pub.publish(self._markers(clusters, msg.header.stamp))
+        header = Header(stamp=msg.header.stamp, frame_id=self.frame_id)
         if self.publish_debug:
-            self.cloud_pub.publish(self._cloud(obstacles, msg.header))
-            self.ground_pub.publish(self._cloud(ground, msg.header))
+            self.cloud_pub.publish(self._cloud(obstacles, header))
+            self.ground_pub.publish(self._cloud(ground, header))
 
     def _clusters(self, points):
         if len(points) == 0:
@@ -140,6 +154,7 @@ class DogPointcloudPerception(Node):
 
     def _markers(self, clusters, stamp):
         out = MarkerArray()
+        out.markers.append(Marker(action=Marker.DELETEALL))
         for i, cluster in enumerate(clusters):
             lo, hi = cluster[:, :3].min(axis=0), cluster[:, :3].max(axis=0)
             marker = Marker()

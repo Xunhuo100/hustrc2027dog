@@ -17,25 +17,28 @@ def write_pcd(path, points):
     points = np.asarray(points, dtype=np.float32).reshape((-1, 3))
     with open(path, "w", encoding="ascii") as f:
         f.write("# .PCD v0.7 - Point Cloud Data file format\nVERSION 0.7\n")
-        f.write("FIELDS x y z\nSIZE 4 4 4\nTYPE F F F\nCOUNT 1 1 1\n")
+        f.write("FIELDS x y z intensity\nSIZE 4 4 4 4\nTYPE F F F F\nCOUNT 1 1 1 1\n")
         f.write(f"WIDTH {len(points)}\nHEIGHT 1\nVIEWPOINT 0 0 0 1 0 0 0\nPOINTS {len(points)}\nDATA ascii\n")
         for p in points:
-            f.write(f"{p[0]:.5f} {p[1]:.5f} {p[2]:.5f}\n")
+            f.write(f"{p[0]:.5f} {p[1]:.5f} {p[2]:.5f} 1.0\n")
 
 
 def scan_pose(mujoco, model, data, pose, height, rays, max_range):
     x, y, yaw = pose
     origin = np.array([x, y, height], dtype=np.float64)
-    hits = []
-    for i in range(rays):
-        angle = yaw + 2.0 * math.pi * i / rays
-        direction = np.array([math.cos(angle), math.sin(angle), 0.0], dtype=np.float64)
-        geomid = np.array([-1], dtype=np.int32)
-        geomgroup = np.ones(6, dtype=np.uint8)
-        distance = mujoco.mj_ray(model, data, origin, direction, geomgroup, 1, -1, geomid)
-        if distance >= 0.0 and distance <= max_range:
-            hits.append(origin + distance * direction)
-    return np.asarray(hits, dtype=np.float32)
+    # Sample synthetic elevations for this low course, not a calibrated MID-360.
+    a, e = np.meshgrid(yaw + np.arange(rays) * (2 * math.pi / rays),
+                       np.deg2rad([-34., -26., -20., -16., -13., -10., -8., -6., -4., -3., -2., 0.]))
+    directions = np.stack((np.cos(e) * np.cos(a), np.cos(e) * np.sin(a),
+                           np.sin(e)), axis=-1).reshape(-1, 3)
+    ids = np.empty(len(directions), dtype=np.int32)
+    distances = np.empty(len(directions), dtype=np.float64)
+    # Course plane and visual geometry. Ignore duplicate collision hulls and robot.
+    groups = np.array([1, 0, 1, 0, 0, 0], dtype=np.uint8)
+    mujoco.mj_multiRay(model, data, origin, directions.ravel(), groups, 1, -1,
+                       ids, distances, len(ids), max_range)
+    valid = (ids >= 0) & (distances > 0) & (distances <= max_range)
+    return (origin + distances[valid, None] * directions[valid]).astype(np.float32)
 
 
 def main():
@@ -54,6 +57,11 @@ def main():
         raise SystemExit("MuJoCo Python package is required. Install mujoco in the simulation environment.") from exc
     model = mujoco.MjModel.from_xml_path(str(Path(args.scene).resolve()))
     data = mujoco.MjData(model)
+    if not (args.step > 0 and args.height > 0 and args.max_range > 0 and args.rays > 0):
+        parser.error("step, height, max-range and rays must be positive")
+    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+    model.geom_group[model.geom_bodyid != 0] = 5
+    mujoco.mj_forward(model, data)
     poses = []
     for x in np.arange(-1.5, 11.5, args.step):
         for y in np.arange(-4.5, 1.5, args.step):
@@ -65,13 +73,16 @@ def main():
         cloud = scan_pose(mujoco, model, data, pose, args.height, args.rays, args.max_range)
         if len(cloud) < 20:
             continue
-        local = cloud - np.array([pose[0], pose[1], 0.0], dtype=np.float32)
+        local = cloud - np.array([pose[0], pose[1], args.height], dtype=np.float32)
         write_pcd(database / "pcd" / f"{len(pose_lines)}.pcd", local)
         all_points.append(cloud)
-        pose_lines.append([pose[0], pose[1], 0.0, math.cos(pose[2] / 2.0), 0.0, 0.0, math.sin(pose[2] / 2.0)])
+        pose_lines.append([pose[0], pose[1], args.height, math.cos(pose[2] / 2.0), 0.0, 0.0, math.sin(pose[2] / 2.0)])
     if not all_points:
         raise SystemExit("No static geometry was hit. Check scene path and MuJoCo ray API.")
-    write_pcd(args.output, np.concatenate(all_points, axis=0))
+    # Downsample the prior to avoid a large duplicate ground plane.
+    prior = np.concatenate(all_points, axis=0)
+    _, indices = np.unique(np.floor(prior / 0.05).astype(np.int32), axis=0, return_index=True)
+    write_pcd(args.output, prior[indices])
     with open(database / "pose.json", "w", encoding="ascii") as f:
         for line in pose_lines:
             f.write(" ".join(f"{v:.8f}" for v in line) + "\n")

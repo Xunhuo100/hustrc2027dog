@@ -12,11 +12,10 @@
   <maintainer email="ryguyn@ucla.edu">Ryan Nemiroff</maintainer>
   <maintainer email="btlopez@ucla.edu">Brett T. Lopez</maintainer>
 
+  <license>MIT</license>
   <author>Kenny J. Chen</author>
   <author>Ryan Nemiroff</author>
   <author>Brett T. Lopez</author>
-
-  <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
   <buildtool_depend>rosidl_default_generators</buildtool_depend>
@@ -28,11 +27,13 @@
   <depend>pcl_conversions</depend>
   <depend>rclcpp</depend>
   <depend>tf2_ros</depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
   <exec_depend>rosidl_default_runtime</exec_depend>
 
+  <member_of_group>rosidl_interface_packages</member_of_group>
   <export>
     <build_type>ament_cmake</build_type>
   </export>
-  <member_of_group>rosidl_interface_packages</member_of_group>
 
 </package>

@@ -4,6 +4,10 @@ dog_relocalization_server:
     relocalization/map_dir: ""
     relocalization/global_map_path: ""
     relocalization/output_pose_yaml: /tmp/dog_initial_pose.yaml
+    # T_base_lidar，需与 dog_sensor_bringup/config/sensors.yaml 保持一致。
+    relocalization/output_base_pose: true
+    relocalization/base_to_lidar_translation: [0.17799999, 0.00000000, 0.05109722]
+    relocalization/base_to_lidar_rpy: [1.57079633, 0.00000000, 3.14159265]
     relocalization/icp_coarse_distance: 2.5
     relocalization/icp_fine_distance: 0.5
     relocalization/max_fitness_score: 2.0

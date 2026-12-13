@@ -35,6 +35,7 @@ Mid-360 的 IMU 集成在雷达内，当前将 `imu` 与 `livox_frame` 设为同
 
 - `src/dog_sensor_bringup/config/sensors.yaml`
 - `src/dog_dlio_localization/cfg/dlio.yaml`
+- `src/dog_relocalization/config/relocalization.yaml`
 - `src/wheel_leg_mujoco/models/hustdog_v11/urdf/hustdog_v11.xml`
 - `src/wheel_leg_mujoco/models/hustdog_v11/urdf/scene_svproj.xml`
 

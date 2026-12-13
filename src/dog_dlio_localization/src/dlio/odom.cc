@@ -12,6 +12,7 @@
 
 #include "dlio/odom.h"
 #include "dlio/utils.h"
+#include <stdexcept>
 #include <pcl/io/ply_io.h>
 #include <queue>
 #include <sys/stat.h>
@@ -22,6 +23,8 @@ dlio::OdomNode::OdomNode() : Node("dlio_odom_node") {
   this->global_map_ = std::make_shared<pcl::PointCloud<PointType>>(); //初始化全局点云地图指针
 
   this->getParams();
+  if (this->use_prior_map && (!this->global_map_loaded_ || this->global_map_->empty()))
+    throw std::runtime_error("Fixed-map mode requires a readable, nonempty PCD or PLY map");
 
   this->num_threads_ = omp_get_max_threads();
 
@@ -38,7 +41,7 @@ dlio::OdomNode::OdomNode() : Node("dlio_odom_node") {
   //SubscriptionOptions() 只是“空配置壳”，后面把回调组、QoS 覆盖等个性化选项装进去，再一起交给 create_subscription 用
   auto lidar_sub_opt = rclcpp::SubscriptionOptions();
   lidar_sub_opt.callback_group = this->lidar_cb_group;
-  this->lidar_sub = this->create_subscription<sensor_msgs::msg::PointCloud2>("pointcloud", 1,
+  this->lidar_sub = this->create_subscription<sensor_msgs::msg::PointCloud2>("pointcloud", rclcpp::SensorDataQoS(),
       std::bind(&dlio::OdomNode::callbackPointCloud, this, std::placeholders::_1), lidar_sub_opt);
 
   this->imu_cb_group = this->create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);
@@ -124,7 +127,7 @@ dlio::OdomNode::OdomNode() : Node("dlio_odom_node") {
 
   this->first_scan_stamp = 0.;
   this->elapsed_time = 0.;
-  this->length_traversed;
+  this->length_traversed = 0.;
 
   this->convex_hull.setDimension(3);
   this->concave_hull.setDimension(3);
@@ -221,6 +224,7 @@ void dlio::OdomNode::getParams() {
   dlio::declare_param(this, "pointcloud/deskew", this->deskew_, true);
 
   // Gravity
+  dlio::declare_param(this, "imu/accel_in_g", this->accel_in_g_, true);
   dlio::declare_param(this, "odom/gravity", this->gravity_, 9.80665);
 
   // Compute time offset between lidar and imu
@@ -351,8 +355,8 @@ void dlio::OdomNode::getParams() {
   dlio::declare_param(this, "localization/max_correction_yaw_deg", this->localization_max_correction_yaw_deg_, 20.0);
 
   RCLCPP_WARN(this->get_logger(), "this->initial_x_:%lf", this->initial_x_);
-  RCLCPP_WARN(this->get_logger(), "this->initial_x_:%lf", this->initial_y_);
-  RCLCPP_WARN(this->get_logger(), "this->initial_x_:%lf", this->initial_yaw_);
+  RCLCPP_WARN(this->get_logger(), "this->initial_y_:%lf", this->initial_y_);
+  RCLCPP_WARN(this->get_logger(), "this->initial_yaw_:%lf", this->initial_yaw_);
 
 
   if (this->use_prior_map) {
@@ -391,7 +395,7 @@ void dlio::OdomNode::getParams() {
       } // <-- 结束 load_success 检查
     } // <-- 结束 global_map_path.empty() 检查
     else {
-      RCLCPP_ERROR(this->get_logger(), "你小子没给我点云文件路径！！！");
+      RCLCPP_ERROR(this->get_logger(), "Missing global map path");
     }
   } // <-- 结束 use_prior_map 检查
 
@@ -412,6 +416,9 @@ void dlio::OdomNode::start() {
 
 void dlio::OdomNode::publishPose() {
 
+  // Never advertise a default or stale pose as live localization.
+  const int64_t last = last_match_ns_.load();
+  if (!last || this->now().nanoseconds() - last > 500000000LL) return;
   // nav_msgs::msg::Odometry
   this->odom_ros.header.stamp = this->imu_stamp;
   this->odom_ros.header.frame_id = this->odom_frame;
@@ -492,40 +499,7 @@ void dlio::OdomNode::publishToROS(pcl::PointCloud<PointType>::ConstPtr published
 
   br->sendTransform(transformStamped);
 
-  // transform: baselink to imu
-  transformStamped.header.stamp = this->imu_stamp;
-  transformStamped.header.frame_id = this->baselink_frame;
-  transformStamped.child_frame_id = this->imu_frame;
-
-  transformStamped.transform.translation.x = this->extrinsics.baselink2imu.t[0];
-  transformStamped.transform.translation.y = this->extrinsics.baselink2imu.t[1];
-  transformStamped.transform.translation.z = this->extrinsics.baselink2imu.t[2];
-
-  Eigen::Quaternionf q(this->extrinsics.baselink2imu.R);
-  transformStamped.transform.rotation.w = q.w();
-  transformStamped.transform.rotation.x = q.x();
-  transformStamped.transform.rotation.y = q.y();
-  transformStamped.transform.rotation.z = q.z();
-
-  br->sendTransform(transformStamped);
-
-  // transform: baselink to lidar
-  transformStamped.header.stamp = this->imu_stamp;
-  transformStamped.header.frame_id = this->baselink_frame;
-  transformStamped.child_frame_id = this->lidar_frame;
-
-  transformStamped.transform.translation.x = this->extrinsics.baselink2lidar.t[0];
-  transformStamped.transform.translation.y = this->extrinsics.baselink2lidar.t[1];
-  transformStamped.transform.translation.z = this->extrinsics.baselink2lidar.t[2];
-
-  Eigen::Quaternionf qq(this->extrinsics.baselink2lidar.R);
-  transformStamped.transform.rotation.w = qq.w();
-  transformStamped.transform.rotation.x = qq.x();
-  transformStamped.transform.rotation.y = qq.y();
-  transformStamped.transform.rotation.z = qq.z();
-
-  br->sendTransform(transformStamped);
-
+  // Fixed sensor transforms are owned by dog_sensor_tf on /tf_static.
 }
 
 void dlio::OdomNode::publishCloud(pcl::PointCloud<PointType>::ConstPtr published_cloud, Eigen::Matrix4f T_cloud) {
@@ -914,10 +888,23 @@ void dlio::OdomNode::initializeDLIO() {
 
 void dlio::OdomNode::callbackPointCloud(const sensor_msgs::msg::PointCloud2::SharedPtr pc) {
 
-  std::unique_lock<decltype(this->main_loop_running_mutex)> lock(main_loop_running_mutex);
-  this->main_loop_running = true;
-  lock.unlock();
+  {
+    std::lock_guard<std::mutex> guard(this->main_loop_running_mutex);
+    this->main_loop_running = true;
+  }
 
+  // Release any waiting submap worker on every early exit.
+  auto finish = [this](void*) {
+    { std::lock_guard<std::mutex> guard(this->main_loop_running_mutex);
+      this->main_loop_running = false; }
+    this->submap_build_cv.notify_one();
+  };
+  auto release_main_loop = [this]() {
+    { std::lock_guard<std::mutex> guard(this->main_loop_running_mutex);
+      this->main_loop_running = false; }
+    this->submap_build_cv.notify_one();
+  };
+  std::unique_ptr<void, decltype(finish)> completion(this, finish);
   double then = this->now().seconds();
 
   if (this->first_scan_stamp == 0.) {
@@ -927,6 +914,7 @@ void dlio::OdomNode::callbackPointCloud(const sensor_msgs::msg::PointCloud2::Sha
   // DLIO Initialization procedures (IMU calib, gravity align)
   if (!this->dlio_initialized) {
     this->initializeDLIO();
+    if (!this->dlio_initialized) return;
   }
 
   // Convert incoming scan into DLIO format
@@ -935,8 +923,6 @@ void dlio::OdomNode::callbackPointCloud(const sensor_msgs::msg::PointCloud2::Sha
   if (!this->original_scan || this->original_scan->points.empty()) {
     RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 2000,
                          "Point cloud is empty after filtering; skipping this frame.");
-    this->main_loop_running = false;
-    this->submap_build_cv.notify_one();
     return;
   }
 
@@ -950,8 +936,6 @@ void dlio::OdomNode::callbackPointCloud(const sensor_msgs::msg::PointCloud2::Sha
   if (!this->current_scan) {
     RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 2000,
                          "Preprocessing produced no point cloud; skipping this frame.");
-    this->main_loop_running = false;
-    this->submap_build_cv.notify_one();
     return;
   }
 
@@ -963,9 +947,6 @@ void dlio::OdomNode::callbackPointCloud(const sensor_msgs::msg::PointCloud2::Sha
                          current_scan_points, this->localization_min_points_);
     this->prev_scan_stamp = this->scan_stamp;
     this->elapsed_time = this->scan_stamp - this->first_scan_stamp;
-    lock.lock();
-    this->main_loop_running = false;
-    lock.unlock();
     return;
   }
 
@@ -1003,7 +984,7 @@ void dlio::OdomNode::callbackPointCloud(const sensor_msgs::msg::PointCloud2::Sha
     // Set initial frame as first keyframe
     if (this->keyframes.size() == 0) {
       this->initializeInputTarget(); // 在SLAM模式下，这里会初始化 prev_scan_stamp
-      this->main_loop_running = false;
+      release_main_loop();
       this->submap_future =
         std::async( std::launch::async, &dlio::OdomNode::buildKeyframesAndSubmap, this, this->state );
       this->submap_future.wait();
@@ -1014,20 +995,22 @@ void dlio::OdomNode::callbackPointCloud(const sensor_msgs::msg::PointCloud2::Sha
 
 
   // Get the next pose via IMU + S2M + GEO
-  this->getNextPose();
+  if (!this->getNextPose()) {
+    this->prev_scan_stamp = this->scan_stamp;
+    this->last_match_ns_.store(0);
+    return;
+  }
+  this->last_match_ns_.store(this->now().nanoseconds());
 
   // 在SLAM模式下，才更新关键帧和子地图
   if (!this->use_prior_map) {
     this->updateKeyframes();
     if (this->new_submap_is_ready) {
-      this->main_loop_running = false;
+      release_main_loop();
       this->submap_future =
         std::async( std::launch::async, &dlio::OdomNode::buildKeyframesAndSubmap, this, this->state );
     } else {
-      lock.lock();
-      this->main_loop_running = false;
-      lock.unlock();
-      this->submap_build_cv.notify_one();
+      release_main_loop();
     }
   }
 
@@ -1188,6 +1171,7 @@ void dlio::OdomNode::callbackImu(const sensor_msgs::msg::Imu::SharedPtr imu_raw)
 
     double dt = imu_stamp_secs - this->prev_imu_stamp;
     if (dt == 0) { dt = 1.0/200.0; }
+    if (dt < 0.) return;
     this->imu_rates.push_back( 1./dt );
 
     // Apply the calibrated bias to the new IMU measurements
@@ -1218,7 +1202,7 @@ void dlio::OdomNode::callbackImu(const sensor_msgs::msg::Imu::SharedPtr imu_raw)
 
 }
 
-void dlio::OdomNode::getNextPose() {
+bool dlio::OdomNode::getNextPose() {
   if(!use_prior_map) {
     // Check if the new submap is ready to be used
     this->new_submap_is_ready = (this->submap_future.wait_for(std::chrono::seconds(0)) == std::future_status::ready);
@@ -1247,7 +1231,7 @@ void dlio::OdomNode::getNextPose() {
     this->T_corr = Eigen::Matrix4f::Identity();
     RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 2000,
                          "Localization GICP did not converge; skipping this frame.");
-    return;
+    return false;
   }
 
   // Get final transformation in global frame
@@ -1263,7 +1247,7 @@ void dlio::OdomNode::getNextPose() {
       RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 2000,
                            "Rejecting localization GICP correction: translation=%.3f m, yaw=%.3f deg.",
                            corr_translation, corr_yaw_deg);
-      return;
+      return false;
     }
   }
 
@@ -1276,6 +1260,7 @@ void dlio::OdomNode::getNextPose() {
 
   // Geometric observer update
   this->updateState();
+  return true;
 }
 
 
@@ -1329,11 +1314,16 @@ dlio::OdomNode::integrateImu(double start_time, Eigen::Quaternionf q_init, Eigen
   boost::circular_buffer<ImuMeas>::reverse_iterator begin_imu_it;
   boost::circular_buffer<ImuMeas>::reverse_iterator end_imu_it;
   std::unique_lock<decltype(this->mtx_imu)> imu_lock(this->mtx_imu);
-  this->cv_imu_stamp.wait(imu_lock, [this, &sorted_timestamps] {
+  if (!this->cv_imu_stamp.wait_for(imu_lock, std::chrono::milliseconds(250), [this, &sorted_timestamps] {
     return !this->imu_buffer.empty() &&
            this->imu_buffer.front().stamp >= sorted_timestamps.back();
-  });
-  if (this->imuMeasFromTimeRange(start_time, sorted_timestamps.back(), begin_imu_it, end_imu_it) == false) {
+  })) {
+    RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 2000,
+                         "IMU timed out; check stream and timestamps");
+    return empty;
+  }
+  if (!this->imuMeasFromTimeRange(start_time, sorted_timestamps.back(), begin_imu_it, end_imu_it) ||
+      std::distance(begin_imu_it, end_imu_it) < 2) {
     // not enough IMU measurements, return empty vector
     return empty;
   }
@@ -1638,9 +1628,10 @@ sensor_msgs::msg::Imu::SharedPtr dlio::OdomNode::transformImu(const sensor_msgs:
   static Eigen::Vector3f ang_vel_cg_prev = ang_vel_cg;
 
   // Transform linear acceleration (need to account for component due to translational difference)
-  Eigen::Vector3f lin_accel(imu_raw->linear_acceleration.x * this->gravity_,
-                            imu_raw->linear_acceleration.y * this->gravity_,
-                            imu_raw->linear_acceleration.z * this->gravity_);
+  const double scale = this->accel_in_g_ ? this->gravity_ : 1.0;
+  Eigen::Vector3f lin_accel(imu_raw->linear_acceleration.x * scale,
+                            imu_raw->linear_acceleration.y * scale,
+                            imu_raw->linear_acceleration.z * scale);
 
   Eigen::Vector3f lin_accel_cg = this->extrinsics.baselink2imu.R * lin_accel;
 

@@ -20,6 +20,7 @@
     pointcloud/deskew: true
     pointcloud/voxelize: true
 
+    imu/accel_in_g: true  # false for SI (m/s^2)
     imu/calibration: true
     imu/intrinsics/accel/bias: [ 0.0, 0.0, 0.0 ]
     imu/intrinsics/accel/sm:   [ 1.,  0.,  0.,
