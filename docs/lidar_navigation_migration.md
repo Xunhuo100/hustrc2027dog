@@ -73,3 +73,18 @@ ros2 launch dog_navigation navigation.launch.py
 ```
 
 导航启动后仍然只产生仿真输出。没有人工检查 TF、速度单位、外参和定位质量前，不得将其重映射到真实控制输入。
+
+## 编译和验证
+
+在 ROS 2 Jazzy 或 Humble Linux 环境中执行：
+
+```bash
+source /opt/ros/$ROS_DISTRO/setup.bash
+cd /path/to/hustrc2027dog
+colcon build --symlink-install --packages-select \
+  dog_dlio_localization dog_relocalization dog_perception \
+  dog_sensor_bringup dog_navigation
+source install/setup.bash
+```
+
+本次开发环境是 Windows，未安装 ROS 2、PCL、Eigen、OpenMP 或 colcon，因此这里完成了 Python AST、XML 和 Git 检查，尚未完成 Linux ROS2 实际编译。首次 Linux 编译应优先检查 `pcl_ros`、`pcl_conversions`、`tf2_ros`、Eigen3 和 OpenMP 版本。
