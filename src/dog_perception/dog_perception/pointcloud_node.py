@@ -6,8 +6,10 @@ import rclpy
 from geometry_msgs.msg import Point
 from nav_msgs.msg import OccupancyGrid
 from rclpy.node import Node
+from rclpy.duration import Duration
 from sensor_msgs.msg import PointCloud2, PointField
 from sensor_msgs_py import point_cloud2
+import tf2_ros
 from visualization_msgs.msg import Marker, MarkerArray
 
 
@@ -43,6 +45,9 @@ class DogPointcloudPerception(Node):
         self.grid_pub = self.create_publisher(OccupancyGrid, "/dog/perception/grid_map", 5)
         self.marker_pub = self.create_publisher(MarkerArray, "/dog/perception/obstacle_markers", 5)
         self.sub = self.create_subscription(PointCloud2, self.cloud_topic, self.callback, 5)
+        self.tf_buffer = tf2_ros.Buffer()
+        self.tf_listener = tf2_ros.TransformListener(self.tf_buffer, self)
+        self.warned_tf = False
         self.get_logger().info("Perception listening to %s, output frame %s", self.cloud_topic, self.frame_id)
 
     def callback(self, msg):
@@ -51,6 +56,18 @@ class DogPointcloudPerception(Node):
             return
         points = points.reshape((-1, 3))
         points = points[np.isfinite(points).all(axis=1)]
+        source_frame = msg.header.frame_id or "livox_frame"
+        if source_frame != self.frame_id:
+            try:
+                transform = self.tf_buffer.lookup_transform(
+                    self.frame_id, source_frame, rclpy.time.Time.from_msg(msg.header.stamp),
+                    timeout=Duration(seconds=0.05))
+                points = self._transform(points, transform.transform)
+            except (tf2_ros.LookupException, tf2_ros.ConnectivityException, tf2_ros.ExtrapolationException):
+                if not self.warned_tf:
+                    self.get_logger().warning("Waiting for TF %s <- %s", self.frame_id, source_frame)
+                    self.warned_tf = True
+                return
         points = points[(points[:, 0] >= self.x_min) & (points[:, 0] < self.x_max) &
                         (points[:, 1] >= self.y_min) & (points[:, 1] < self.y_max)]
         ground = points[(points[:, 2] >= -self.ground_band) & (points[:, 2] <= self.ground_band)]
@@ -139,6 +156,16 @@ class DogPointcloudPerception(Node):
             marker.color.r, marker.color.g, marker.color.b, marker.color.a = 1.0, 0.2, 0.1, 0.65
             out.markers.append(marker)
         return out
+
+    @staticmethod
+    def _transform(points, transform):
+        qx, qy, qz, qw = transform.rotation.x, transform.rotation.y, transform.rotation.z, transform.rotation.w
+        matrix = np.array([
+            [1 - 2 * (qy * qy + qz * qz), 2 * (qx * qy - qz * qw), 2 * (qx * qz + qy * qw)],
+            [2 * (qx * qy + qz * qw), 1 - 2 * (qx * qx + qz * qz), 2 * (qy * qz - qx * qw)],
+            [2 * (qx * qz - qy * qw), 2 * (qy * qz + qx * qw), 1 - 2 * (qx * qx + qy * qy)]], dtype=np.float32)
+        translation = np.array([transform.translation.x, transform.translation.y, transform.translation.z], dtype=np.float32)
+        return points @ matrix.T + translation
 
     @staticmethod
     def _cloud(points, header):

@@ -14,7 +14,7 @@
 
 ## 坐标和话题
 
-坐标树规划为 `map -> odom -> base -> livox_frame/imu`。DLIO 里程计输出为 `/dog/odometry`。Livox 输入为 `/livox/lidar` 和 `/livox/imu`。感知输出为 `/dog/perception/grid_map`、`/dog/perception/filtered_cloud`、`/dog/perception/ground_cloud` 和 `/dog/perception/obstacle_markers`。导航输出为 `/cmd_vel_navigation`，适配器默认输出 `/cmd_vel_sim`。
+坐标树规划为 `map -> odom -> base -> livox_frame/imu`。DLIO 里程计输出为 `/dog/odometry`。Livox 输入为 `/livox/lidar` 和 `/livox/imu`。感知节点会先通过 TF 将点云转换到 `output_frame`，默认是 `base`，再发布 `/dog/perception/grid_map`、`/dog/perception/filtered_cloud`、`/dog/perception/ground_cloud` 和 `/dog/perception/obstacle_markers`。导航输出为 `/cmd_vel_navigation`，适配器默认输出 `/cmd_vel_sim`。
 
 四足策略使用 `/cmd_vel`，单位是 m/s 和 rad/s。第一阶段不会把导航输出接到真实 `/cmd_vel`。
 
