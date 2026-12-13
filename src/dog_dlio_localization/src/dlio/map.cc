@@ -70,7 +70,7 @@ void dlio::MapNode::callbackKeyframe(const sensor_msgs::msg::PointCloud2::ConstS
     map_ros.header.stamp = this->now();
     map_ros.header.frame_id = this->odom_frame;
     this->map_pub->publish(map_ros);
-  } 
+  }
 }
 
 void dlio::MapNode::savePCD(std::shared_ptr<dog_dlio_localization::srv::SavePCD::Request> req,

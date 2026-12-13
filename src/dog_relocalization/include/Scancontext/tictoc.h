@@ -36,12 +36,12 @@ public:
 
         if( disp_ )
         {
-          std::cout.precision(3); // 10 for sec, 3 for ms 
+          std::cout.precision(3); // 10 for sec, 3 for ms
           std::cout << _about_task << ": " << elapsed_ms << " msec." << std::endl;
         }
     }
 
-private:  
+private:
     std::chrono::time_point<std::chrono::system_clock> start, end;
     bool disp_ = false;
 };

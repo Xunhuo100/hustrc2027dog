@@ -56,7 +56,7 @@ dlio::OdomNode::OdomNode() : Node("dlio_odom_node") {
 
   this->br = std::make_shared<tf2_ros::TransformBroadcaster>(*this);
 
-  this->publish_timer = this->create_wall_timer(std::chrono::duration<double>(0.01), 
+  this->publish_timer = this->create_wall_timer(std::chrono::duration<double>(0.01),
       std::bind(&dlio::OdomNode::publishPose, this));
 
   this->T = Eigen::Matrix4f::Identity();
@@ -93,7 +93,7 @@ dlio::OdomNode::OdomNode() : Node("dlio_odom_node") {
                 this->initial_roll_, this->initial_pitch_, this->initial_yaw_);
   }
 
-  
+
  //给即将开始的逐帧 LIO 处理提供一个干净、可预测的起点。
   this->state.v.lin.b = Eigen::Vector3f(0., 0., 0.);
   this->state.v.lin.w = Eigen::Vector3f(0., 0., 0.);
@@ -333,7 +333,7 @@ void dlio::OdomNode::getParams() {
   dlio::declare_param(this, "odom/geo/Kgb", this->geo_Kgb_, 1.0);
   dlio::declare_param(this, "odom/geo/abias_max", this->geo_abias_max_, 1.0);
   dlio::declare_param(this, "odom/geo/gbias_max", this->geo_gbias_max_, 1.0);
-  
+
   //重定位
   dlio::declare_param(this, "map/global_map_path", this->global_map_path, std::string(""));
   dlio::declare_param(this, "use_prior_map", this->use_prior_map, false);
@@ -366,10 +366,10 @@ void dlio::OdomNode::getParams() {
 
       if (ext == "ply") {
         load_success = pcl::io::loadPLYFile<PointType>(this->global_map_path, *this->global_map_) != -1;
-      } 
+      }
       else if (ext == "pcd") {
         load_success = pcl::io::loadPCDFile<PointType>(this->global_map_path, *this->global_map_) != -1;
-      } 
+      }
       else {
         RCLCPP_ERROR(this->get_logger(), "Unsupported file extension: %s. Only .pcd and .ply are supported.", ext.c_str());
       }
@@ -377,7 +377,7 @@ void dlio::OdomNode::getParams() {
       // 判断加载是否成功
       if (!load_success) {
         RCLCPP_ERROR(this->get_logger(), "Couldn't read file %s", this->global_map_path.c_str());
-      } 
+      }
       else {
         RCLCPP_INFO(this->get_logger(), "Global map loaded successfully with %ld points.", this->global_map_->size());
 
@@ -1621,7 +1621,7 @@ sensor_msgs::msg::Imu::SharedPtr dlio::OdomNode::transformImu(const sensor_msgs:
   static double prev_stamp = imu_stamp_secs;
   double dt = imu_stamp_secs - prev_stamp;
   prev_stamp = imu_stamp_secs;
-  
+
   if (dt == 0) { dt = 1.0/200.0; }
 
   // Transform angular velocity (will be the same on a rigid body, so just rotate to ROS convention)
